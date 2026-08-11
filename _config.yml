@@ -28,8 +28,6 @@ github_username: sourabh-khot65
 twitter_username: sourabhk65
 linkedin_username: sourabhkhot65
 instagram_username: sourabh_7628
-photography_instagram: life.in.pixels1
-company_url: https://tacitbase.com
 
 # Build settings
 markdown: kramdown
@@ -57,21 +55,13 @@ defaults:
       layout: "post"
       author: "Sourabh Khot"
       
-# Theme settings
+# Author. name/role/company are read by _includes/head.html for the JSON-LD
+# Person block and og:image:alt, so `company` must track the current employer.
 author:
   name: Sourabh Khot
   role: Software Engineer
-  company: Tacitbase
+  company: Nonstop IO
   location: India
-
-# Navigation
-navigation:
-  - title: Blog
-    url: /
-  - title: Work
-    url: /work/
-  - title: RSS
-    url: /feed.xml
 
 # Exclude from processing
 exclude:
