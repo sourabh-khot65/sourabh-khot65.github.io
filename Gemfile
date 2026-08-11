@@ -16,7 +16,13 @@ gem "minima", "~> 2.5"
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
+  gem "jekyll-sitemap", "~> 1.4"
 end
+
+# Ruby 4.0 removed these from the default gems, and Jekyll 4.4.1 still requires
+# them without declaring them. Harmless on older Rubies.
+gem "logger"
+gem "ostruct"
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.

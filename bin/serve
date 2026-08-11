@@ -1,0 +1,33 @@
+#!/bin/sh
+# Run the site locally at http://localhost:4000 with live reload.
+#
+# macOS system Ruby (2.6) is too old for Jekyll 4.4, so prefer Homebrew's Ruby.
+# See README.md for one-time setup.
+set -e
+
+cd "$(dirname "$0")/.."
+
+# Put Homebrew's Ruby first if it's installed and not already on PATH.
+if [ -d /opt/homebrew/opt/ruby/bin ]; then
+  case ":$PATH:" in
+    *":/opt/homebrew/opt/ruby/bin:"*) ;;
+    *) PATH="/opt/homebrew/opt/ruby/bin:$PATH"; export PATH ;;
+  esac
+fi
+
+RUBY_MAJOR_MINOR=$(ruby -e 'print RUBY_VERSION.split(".")[0,2].join(".")')
+case "$RUBY_MAJOR_MINOR" in
+  2.6|2.5|2.4)
+    echo "Ruby $RUBY_MAJOR_MINOR is too old for Jekyll 4.4 (needs >= 2.7)."
+    echo "Install a newer one:  brew install ruby"
+    echo "Then add to ~/.zshrc: export PATH=\"/opt/homebrew/opt/ruby/bin:\$PATH\""
+    exit 1
+    ;;
+esac
+
+if ! bundle check >/dev/null 2>&1; then
+  echo "Installing gems into ./vendor/bundle ..."
+  bundle install
+fi
+
+exec bundle exec jekyll serve --livereload "$@"
