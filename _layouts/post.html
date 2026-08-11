@@ -35,5 +35,26 @@ layout: default
         <a href="{{ '/writing' | relative_url }}" class="back-link">
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> All posts
         </a>
+
+        {% comment %}
+          site.posts is newest-first, so page.next is the NEWER post and
+          page.previous the older one. Labelled that way round deliberately.
+        {% endcomment %}
+        {% if page.next or page.previous %}
+        <nav class="post-nav {% if page.next and page.previous %}has-both{% endif %}" aria-label="More posts">
+            {% if page.next %}
+            <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
+                <span class="post-nav-dir">Newer post</span>
+                <span class="post-nav-title">{{ page.next.title }}</span>
+            </a>
+            {% endif %}
+            {% if page.previous %}
+            <a class="post-nav-link is-older" href="{{ page.previous.url | relative_url }}">
+                <span class="post-nav-dir">Older post</span>
+                <span class="post-nav-title">{{ page.previous.title }}</span>
+            </a>
+            {% endif %}
+        </nav>
+        {% endif %}
     </footer>
 </article>

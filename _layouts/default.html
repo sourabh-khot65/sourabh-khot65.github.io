@@ -122,6 +122,72 @@
           navToggle.setAttribute('aria-expanded', String(open));
         });
       }
+
+      // Code blocks: language label + copy button. Rouge wraps each fenced
+      // block in .highlighter-rouge with a language-<name> class.
+      var blocks = document.querySelectorAll('.post-content .highlighter-rouge');
+
+      Array.prototype.forEach.call(blocks, function (block) {
+        var code = block.querySelector('pre code') || block.querySelector('pre');
+        if (!code) return;
+
+        var m = /language-([\w-]+)/.exec(block.className);
+        var lang = m ? m[1] : '';
+
+        var head = document.createElement('div');
+        head.className = 'code-head';
+
+        var label = document.createElement('span');
+        label.className = 'code-lang';
+        // 'plaintext' is Rouge's fallback and tells the reader nothing.
+        label.textContent = lang === 'plaintext' ? '' : lang;
+        head.appendChild(label);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code to clipboard');
+        head.appendChild(btn);
+
+        block.insertBefore(head, block.firstChild);
+
+        btn.addEventListener('click', function () {
+          var text = code.innerText.replace(/\n$/, '');
+          var done = function () {
+            btn.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+              btn.textContent = 'Copy';
+              btn.classList.remove('is-copied');
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              btn.textContent = 'Failed';
+            });
+          } else {
+            btn.textContent = 'Failed';
+          }
+        });
+      });
+
+      // Reading progress, posts only.
+      var article = document.querySelector('.post-content');
+      if (article) {
+        var bar = document.createElement('div');
+        bar.className = 'read-progress';
+        document.body.appendChild(bar);
+
+        var update = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
     })();
   </script>
 </body>
