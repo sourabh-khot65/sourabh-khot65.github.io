@@ -36,7 +36,11 @@ markdown: kramdown
 permalink: /:year/:month/:title/
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Note: jekyll-seo-tag is intentionally not used. _includes/head.html emits the
+# title/description/OG/Twitter/JSON-LD tags directly, so enabling the plugin as
+# well would duplicate every one of them.
 
 # Collections
 collections:
@@ -79,3 +83,13 @@ exclude:
   - vendor/
   - _script/
   - README.md
+  # Leftover `jekyll new` scaffold. Only Jekyll-site/_posts is real content, and
+  # Jekyll finds that by recursing on its own. Everything else in there either
+  # rendered stock Minima boilerplate at /about/ and /Jekyll-site/, or collided
+  # with the real 404 page. Do NOT exclude the whole Jekyll-site/ directory:
+  # that would drop every blog post.
+  - Jekyll-site/_config.yml
+  - Jekyll-site/Gemfile
+  - Jekyll-site/about.markdown
+  - Jekyll-site/index.markdown
+  - Jekyll-site/404.html
