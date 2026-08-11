@@ -10,7 +10,7 @@ tags: [software engineering]
 
 Modern development often demands both Linux and Windows. Linux is the natural habitat for tools like Bash, Git, Docker, and servers. But Windows still rules for desktop apps, design tools, and productivity software.
 
-Until recently, working across both meant dual-booting, remote SSH, or heavy virtual machines—all of which hurt focus and performance.
+Until recently, working across both meant dual-booting, remote SSH, or heavy virtual machines, all of which hurt focus and performance.
 
 ## Meet WSL: Your One Environment
 
@@ -106,7 +106,7 @@ sudo apt update && sudo apt install git build-essential
 
 - Web development: use Node, Python, Ruby natively
 - Docker containers: native support with Docker Desktop
-- Cloud tools: AWS CLI, Terraform, Ansible—all in Linux
+- Cloud tools: AWS CLI, Terraform, Ansible, all in Linux
 - Scripting and automation: Bash + cron + GNU tools
 
 ---

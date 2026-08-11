@@ -3,56 +3,60 @@ layout: default
 title: Home
 ---
 
-<div class="hero-section">
+<section class="hero container">
     <h1>I'm Sourabh,</h1>
     <h1>a Software Engineer who loves solving problems.</h1>
 
     <div class="hero-description">
-        <p>With over one and a half years of experience, I work on building solutions that solve real problems. Currently, I'm part of the team at <a href="https://nonstopio.com" target="_blank" rel="noopener noreferrer">Nonstop IO</a>.</p>
+        <p>With over two and a half years of experience, I work on building solutions that solve real problems. Currently, I'm part of the team at <a href="https://nonstopio.com" target="_blank" rel="noopener noreferrer">Nonstop IO</a>.</p>
     </div>
 
     <blockquote class="quote">
         <p><a href="https://www.goodreads.com/quotes/857947-truth-can-only-be-found-in-one-place-the-code" target="_blank" rel="noopener noreferrer">"Truth can only be found in one place: the code."</a></p>
-        <cite>— Robert C. Martin</cite>
-    </blockquote>    
+        <cite>Robert C. Martin</cite>
+    </blockquote>
 
     <div class="contact-info">
-        <p>Pune, Maharashtra</p>
+        <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Pune, Maharashtra</p>
         <div class="social-links">
             <a href="mailto:sourabhkhot65@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email me">
-                <i class="fas fa-envelope"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             </a>
             <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
-                <i class="fab fa-linkedin"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
             </a>
             <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" aria-label="View GitHub profile">
-                <i class="fab fa-github"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
             </a>
             <a href="https://x.com/{{ site.twitter_username }}" target="_blank" rel="noopener noreferrer" aria-label="Follow on X/Twitter">
-                <i class="fab fa-x-twitter"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
             </a>
             <a href="https://www.instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram">
-                <i class="fab fa-instagram"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
             </a>
             <a href="/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="Follow on RSS">
-                <i class="fas fa-rss"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg>
             </a>
         </div>
     </div>
 
-    <a href="/work" class="cta-button">Check out my work!</a>
-</div>
+    <a href="{{ '/work' | relative_url }}" class="cta-button">Check out my work! <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</section>
 
-<div class="interests-section">
+<section class="container">
+    <div class="interests-section">
     <h2>Outside of tech</h2>
     <p>
         I enjoy exploring stories through <a href="https://letterboxd.com/sourabhk65/" target="_blank" rel="noopener noreferrer">movies</a> and expressing creativity through <a href="https://www.instagram.com/life.in.pixels1/" target="_blank" rel="noopener noreferrer">photography</a>. And like any true Spider-Man fan, I believe that <a href="https://en.wikipedia.org/wiki/With_great_power_comes_great_responsibility" target="_blank" rel="noopener noreferrer">with great power comes great responsibility</a>.
     </p>
-</div>
+    </div>
+</section>
 
-<main>
-    <h2>Recent ...</h2>
-    
+<section class="container">
+    <div class="section-heading">
+        <h2>Recent ...</h2>
+    </div>
+
     <div class="post-list">
         {% for post in site.posts limit:4 %}
             <article class="post-item">
@@ -74,336 +78,9 @@ title: Home
                 </div>
             </article>
         {% endfor %}
-        <div class="view-all">
-            <a href="/writing" class="view-all-link">View all posts →</a>
-        </div>
     </div>
-</main>
 
-<style>
-.hero-section {
-    padding: 4rem 0;
-    max-width: 42rem;
-}
-
-.hero-section h1 {
-    font-size: 2.5rem;
-    line-height: 1.2;
-    margin: 0;
-    font-weight: 700;
-    font-family: 'Inter', sans-serif;
-}
-
-.hero-description {
-    margin: 2rem 0;
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-}
-
-.hero-description p {
-    margin-bottom: 1rem;
-}
-
-.hero-description a {
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 2px;
-}
-
-.hero-description a:hover {
-    color: var(--link-color);
-}
-
-.cta-button {
-    display: inline-block;
-    background: #000;
-    color: #fff;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.375rem;
-    font-weight: 500;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
-}
-
-.cta-button:hover {
-    opacity: 0.9;
-    text-decoration: none;
-}
-
-@media (max-width: 640px) {
-    .hero-section {
-        padding: 2rem 0;
-    }
-
-    .hero-section h1 {
-        font-size: 2rem;
-    }
-
-    .hero-description {
-        font-size: 1rem;
-    }
-}
-
-.site-header {
-    margin-bottom: 2rem;
-}
-
-.site-header h1 {
-    margin-bottom: 0;
-}
-
-.intro {
-    margin-bottom: 2rem;
-    line-height: 1.7;
-}
-
-.intro p {
-    margin-bottom: 1rem;
-}
-
-.intro p:last-child {
-    margin-bottom: 0;
-}
-
-.work-link {
-    display: inline-block;
-    margin-left: 0.25rem;
-    font-weight: 500;
-}
-
-.year-section {
-    margin-bottom: 2rem;
-}
-
-.year-section h3 {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-}
-
-.post-item {
-    margin-bottom: 2.5rem;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    transition: background-color 0.2s ease;
-}
-
-.post-item:hover {
-    background-color: var(--bg-secondary);
-}
-
-.post-title {
-    font-size: 1.25rem;
-    font-weight: 500;
-    margin: 0 0 0.75rem;
-    line-height: 1.4;
-}
-
-.post-date {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-}
-
-.tags {
-    margin: 0;
-}
-
-.contact-info {
-    margin: 2rem 0;
-}
-
-.contact-info p {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-size: 1rem;
-}
-
-.social-links {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-}
-
-.social-links a {
-    color: var(--text-secondary);
-    font-size: 1.25rem;
-    transition: color 0.2s ease;
-}
-
-.social-links a:hover {
-    color: var(--text-primary);
-    text-decoration: none;
-}
-
-.quote {
-    margin: 3rem 0;
-    padding-left: 1.5rem;
-    border-left: 3px solid var(--text-primary);
-}
-
-.quote p {
-    font-size: 1.25rem;
-    line-height: 1.5;
-    margin: 0 0 0.75rem;
-    color: var(--text-primary);
-    font-family: 'Georgia', serif;
-    font-style: italic;
-}
-
-.quote cite {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-style: normal;
-    font-family: 'Inter', sans-serif;
-}
-
-@media (max-width: 640px) {
-    .quote {
-        margin: 2rem 0;
-    }
-
-    .quote p {
-        font-size: 1.125rem;
-    }
-}
-
-main {
-    margin-top: 3rem;
-}
-
-main h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0 0 2rem;
-}
-
-.post-list {
-    margin-bottom: 3rem;
-}
-
-.post-item:last-child {
-    margin-bottom: 2rem;
-}
-
-.post-link {
-    color: var(--link-color);
-    text-decoration: none;
-    position: relative;
-    transition: all 0.2s ease;
-}
-
-.post-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.post-link-description {
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.post-link-description:hover {
-    color: var(--link-color);
-}
-
-.post-description {
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin: 0.75rem 0;
-}
-
-.post-meta {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-}
-
-.post-meta time {
-    margin-right: 0.75rem;
-}
-
-.tag {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
-    margin-right: 0.5rem;
-}
-
-.view-all {
-    text-align: right;
-}
-
-.view-all-link {
-    display: inline-flex;
-    align-items: center;
-    color: var(--link-color);
-    text-decoration: none;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    padding: 0.5rem 1rem;
-    border-radius: 0.375rem;
-    background-color: var(--bg-secondary);
-}
-
-.view-all-link:hover {
-    opacity: 1;
-    background-color: var(--border-color);
-    text-decoration: none;
-}
-
-@media (max-width: 640px) {
-    main {
-        margin-top: 2rem;
-    }
-
-    main h2 {
-        font-size: 1.25rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .post-item {
-        padding: 0.75rem;
-    }
-
-    .view-all-link {
-        padding: 0.375rem 0.75rem;
-        font-size: 0.875rem;
-    }
-}
-
-.interests-section {
-    margin-bottom: 2rem;
-}
-
-.interests-section h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--text-primary);
-}
-
-.interests-section p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-.interests-section a {
-    color: var(--link-color);
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.interests-section a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-</style> 
+    <div class="view-all">
+        <a href="{{ '/writing' | relative_url }}" class="view-all-link">View all posts →</a>
+    </div>
+</section>

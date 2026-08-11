@@ -31,4 +31,4 @@ I’ve always believed in learning out loud. This blog is my way of:
 
 You can follow me on [GitHub](https://github.com/{{ site.github_username }}) or [Twitter](https://twitter.com/{{ site.twitter_username }}) to stay up to date with new posts and projects.
 
-Thanks for stopping by — looking forward to sharing more soon!
+Thanks for stopping by. Looking forward to sharing more soon!

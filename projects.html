@@ -1,15 +1,56 @@
 ---
 layout: default
 title: Projects
+description: "A collection of my technical projects and experiments."
 ---
 
-<div class="projects-section">
+<div class="page container">
     <div class="section-intro">
         <h1>Projects</h1>
         <p>A collection of my technical projects and experiments.</p>
     </div>
 
     <div class="projects-grid">
+        <article class="project-card">
+            <div class="project-header">
+                <h2>roamr</h2>
+                <div class="project-links">
+                    <a href="https://sourabh-khot65.github.io/roamr/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Visit the roamr website">
+                        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    </a>
+                    <a href="https://github.com/sourabh-khot65/roamr" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View roamr on GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                    </a>
+                </div>
+            </div>
+            <p class="project-description">Find the best WiFi network for where you are: scores every saved network for real-world quality, not just signal bars. Installable via Homebrew and Scoop.</p>
+            <div class="project-tech">
+                <span class="tech-tag">Go</span>
+                <span class="tech-tag">Swift</span>
+                <span class="tech-tag">CLI</span>
+                <span class="tech-tag">macOS</span>
+                <span class="tech-tag">Homebrew</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-header">
+                <h2>tandem</h2>
+                <div class="project-links">
+                    <a href="https://github.com/sourabh-khot65/tandem" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View tandem on GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                    </a>
+                </div>
+            </div>
+            <p class="project-description">Real-time multi-agent collaboration for Claude Code. Connect up to 5 sessions with E2E encrypted messaging, shared task boards, and structured findings.</p>
+            <div class="project-tech">
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">WebSocket</span>
+                <span class="tech-tag">MCP</span>
+                <span class="tech-tag">Multi-agent</span>
+            </div>
+        </article>
+
         <article class="project-card">
             <div class="project-header">
                 <h2>AI-Powered Job Recommendation</h2>
@@ -28,8 +69,8 @@ title: Projects
             <div class="project-header">
                 <h2>Typesense MCP Server</h2>
                 <div class="project-links">
-                    <a href="https://github.com/sourabh-khot65/typesense-mcp-server" class="project-link" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i>
+                    <a href="https://github.com/sourabh-khot65/typesense-mcp-server" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Typesense MCP Server on GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                     </a>
                 </div>
             </div>
@@ -43,114 +84,3 @@ title: Projects
         </article>
     </div>
 </div>
-
-<style>
-.projects-section {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 4rem 0;
-}
-
-.section-intro {
-    margin-bottom: 3rem;
-}
-
-.section-intro h1 {
-    font-size: 2rem;
-    margin: 0 0 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.section-intro p {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin: 0;
-    line-height: 1.6;
-}
-
-.projects-grid {
-    display: grid;
-    gap: 2rem;
-}
-
-.project-card {
-    padding: 1.5rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    transition: border-color 0.2s ease;
-}
-
-.project-card:hover {
-    border-color: var(--text-secondary);
-}
-
-.project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1rem;
-}
-
-.project-header h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin: 0;
-    color: var(--text-primary);
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    color: var(--text-secondary);
-    font-size: 1.25rem;
-    transition: color 0.2s ease;
-}
-
-.project-link:hover {
-    color: var(--text-primary);
-    text-decoration: none;
-}
-
-.project-description {
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin: 0 0 1rem;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.tech-tag {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
-}
-
-@media (max-width: 640px) {
-    .projects-section {
-        padding: 2rem 0;
-    }
-
-    .section-intro {
-        margin-bottom: 2rem;
-    }
-
-    .project-card {
-        padding: 1.25rem;
-    }
-
-    .project-description {
-        font-size: 0.875rem;
-    }
-}
-</style> 

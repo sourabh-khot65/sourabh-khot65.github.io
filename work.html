@@ -1,151 +1,52 @@
 ---
 layout: default
 title: Work
+description: "Software Engineer building scalable systems and efficient solutions."
 ---
 
-<div class="work-section">
+<div class="page container">
     <div class="section-intro">
         <h1>Work Experience</h1>
         <p>Software Engineer building scalable systems and efficient solutions.</p>
     </div>
 
-    <div class="job">
-        <div class="job-header">
-            <div class="job-title">
-                <h2>SDE 1</h2>
-                <span class="company"><a href="https://www.tacitbase.com/" target="_blank">Tacitbase</a></span>
+    <div class="timeline">
+        <div class="job">
+            <div class="job-header">
+                <div class="job-title">
+                    <h2>SDE 1</h2>
+                    <span class="company">Nonstop IO Pvt Ltd.</span>
+                </div>
+                <time class="duration">May 2025 – Present </time>
             </div>
-            <time class="duration">January 2024 – May 2025 </time>
+
+            <ul class="achievements">
+                <li>Created a web scraping tool using Python and Streamlit to collect and display data from an e-commerce website.</li>
+                <li>Set up Google Cloud Functions to track website visitors by IP address and store the data in Firestore.</li>
+                <li>Built an internal company portal using NestJS and Supabase with role-based access control, and deployed it on Vercel.</li>
+            </ul>
         </div>
 
-        <ul class="achievements">
-            <li>Drove end-to-end feature development across all phases of the SDLC - requirements, architecture, implementation, and testing - resulting in faster release cycles and improved product stability.</li>
-            <li>Implemented backend services using Go, Microservices, and PostgreSQL, following clean code principles and RESTful architecture to improve system responsiveness and maintainability.</li>
-            <li>Integrated Typesense to deliver high-speed and accurate search functionality across large volumes of data using optimized data reindexing strategies.</li>
-            <li>Engineered AI-powered resume ranking using OpenAI API, streamlining hiring workflows by filtering out irrelevant applications.</li>
-            <li>Organized and led weekly user feedback meetings to identify areas for improvement in product features, resulting in a more effective and user-friendly solution.</li>
-            <li>Integrated OpenTelemetry into microservices to enable efficient performance monitoring and debugging.</li>
-            <li>Rapidly designed and implemented an admin portal using React.js, empowering stakeholders with seamless access to key operational insights about the product.</li>
-            <li>Designed and implemented a Slack app-based alerting system with OAuth authentication to handle complex recruitment related actions, improving workflow efficiency.</li>
-            <li>Built a single-click local development setup for 20+ microservices, drastically reducing onboarding time and improving developer productivity.</li>
-        </ul>
-    </div>
-
-    <br>
-
-    <div class="job">
-        <div class="job-header">
-            <div class="job-title">
-                <h2>Software Engineer</h2>
-                <span class="company"><a href="https://www.nonstopio.com/" target="_blank">Nonstop IO Pvt Ltd.</a></span>
+        <div class="job">
+            <div class="job-header">
+                <div class="job-title">
+                    <h2>Software Engineer</h2>
+                    <span class="company">Tacitbase</span>
+                </div>
+                <time class="duration">January 2024 – May 2025 </time>
             </div>
-            <time class="duration">May 2025 – Present </time>
-        </div>
 
-        <ul class="achievements">
-            <li>Created a web scraping tool using Python and Streamlit to collect and display data from an e-commerce website.</li>
-            <li>Set up Google Cloud Functions to track website visitors by IP address and store the data in Firestore.</li>
-            <li>Built an internal company portal using NestJS and Supabase with role-based access control, and deployed it on Vercel.</li>
-        </ul>
+            <ul class="achievements">
+                <li>Drove end-to-end feature development across all phases of the SDLC - requirements, architecture, implementation, and testing - resulting in faster release cycles and improved product stability.</li>
+                <li>Implemented backend services using Go, Microservices, and PostgreSQL, following clean code principles and RESTful architecture to improve system responsiveness and maintainability.</li>
+                <li>Integrated Typesense to deliver high-speed and accurate search functionality across large volumes of data using optimized data reindexing strategies.</li>
+                <li>Engineered AI-powered resume ranking using OpenAI API, streamlining hiring workflows by filtering out irrelevant applications.</li>
+                <li>Organized and led weekly user feedback meetings to identify areas for improvement in product features, resulting in a more effective and user-friendly solution.</li>
+                <li>Integrated OpenTelemetry into microservices to enable efficient performance monitoring and debugging.</li>
+                <li>Rapidly designed and implemented an admin portal using React.js, empowering stakeholders with seamless access to key operational insights about the product.</li>
+                <li>Designed and implemented a Slack app-based alerting system with OAuth authentication to handle complex recruitment related actions, improving workflow efficiency.</li>
+                <li>Built a single-click local development setup for 20+ microservices, drastically reducing onboarding time and improving developer productivity.</li>
+            </ul>
+        </div>
     </div>
 </div>
-
-<style>
-.work-section {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 4rem 0;
-}
-
-.section-intro {
-    margin-bottom: 3rem;
-}
-
-.section-intro h1 {
-    font-size: 2rem;
-    margin: 0 0 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.section-intro p {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin: 0;
-    line-height: 1.6;
-}
-
-.job {
-    border-left: 2px solid var(--border-color);
-    padding-left: 1.5rem;
-}
-
-.job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 2rem;
-}
-
-.job-title {
-    margin-right: 1rem;
-}
-
-.job-title h2 {
-    font-size: 1.25rem;
-    margin: 0 0 0.25rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.company {
-    color: var(--text-secondary);
-    font-size: 1rem;
-}
-
-.duration {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-}
-
-.achievements {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.achievements li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-size: 0.9375rem;
-}
-
-.achievements li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: var(--text-primary);
-}
-
-@media (max-width: 640px) {
-    .work-section {
-        padding: 2rem 0;
-    }
-
-    .section-intro {
-        margin-bottom: 2rem;
-    }
-
-    .job-header {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .achievements li {
-        font-size: 0.875rem;
-    }
-}
-</style> 
