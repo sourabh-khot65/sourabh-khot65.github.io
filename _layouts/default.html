@@ -1,362 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>{{ site.title }}</title>
-    <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/android-chrome-512x512.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="256x256" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="384x384" href="assets/favicon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="assets/favicon/apple-touch-icon.png">
-    <link rel="android-chrome" sizes="512x512" href="assets/favicon/android-chrome-512x512.png">
-    <link rel="android-chrome" sizes="192x192" href="assets/favicon/android-chrome-192x192.png">
-    <link rel="android-chrome" sizes="512x512" href="assets/favicon/android-chrome-512x512.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:image" content="{{ '/assets/images/og_preview_img.png' | absolute_url }}">
-    <meta name="og:type" content="article">
-    <meta name="og:url" content="{{ site.url }}">
-    <meta name="og:title" content="{{ site.title }}">
-    <meta name="og:description" content="{{ site.description }}">
-    <meta name="og:image" content="{{ '/assets/images/og_preview_img.png' | absolute_url }}">
-    <style type="text/css">
-        :root {
-            --text-primary: #2d3748;
-            --text-secondary: #4a5568;
-            --link-color: #2b6cb0;
-            --border-color: #e2e8f0;
-            --bg-color: #ffffff;
-            --header-height: 60px;
-            --active-link-color: #000000;
-        }
-
-        html {
-            background: var(--bg-color);
-            color: var(--text-primary);
-            font-family: 'Georgia', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-            font-size: 18px;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        body {
-            max-width: 42rem;
-            margin: 0 auto;
-            padding: calc(var(--header-height) + 2rem) 1.25rem 2rem;
-        }
-
-        @media (min-width: 768px) {
-            body {
-                padding: 4rem 2rem;
-            }
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            color: var(--text-primary);
-            line-height: 1.3;
-            font-weight: 600;
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin: 0 0 1.5rem;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            margin: 2rem 0 1rem;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            margin: 1.5rem 0 0.75rem;
-        }
-
-        p {
-            margin: 0 0 1rem;
-        }
-
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .social-links a {
-            color: var(--text-secondary);
-            font-size: 1.25rem;
-        }
-
-        .social-links a:hover {
-            color: var(--link-color);
-            text-decoration: none;
-        }
-
-        .hr {
-            border: 0;
-            height: 1px;
-            background: var(--border-color);
-            margin: 2rem 0;
-        }
-
-        .post-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .post-item {
-            margin-bottom: 1.5rem;
-        }
-
-        .post-title {
-            margin: 0 0 0.25rem;
-            font-size: 1.125rem;
-            font-weight: 500;
-        }
-
-        .post-date {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .post-description {
-            color: var(--text-secondary);
-            font-size: 0.9375rem;
-            margin: 0.5rem 0;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .tag {
-            color: var(--text-secondary);
-            font-size: 0.75rem;
-            border: 1px solid var(--border-color);
-            padding: 0.125rem 0.5rem;
-            border-radius: 2rem;
-        }
-
-        .post-content {
-            line-height: 1.7;
-        }
-
-        .post-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .post-header {
-            margin-bottom: 2rem;
-        }
-
-        .post-meta {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-        }
-
-        .sticky-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--header-height);
-            background: var(--bg-color);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        .header-content {
-            max-width: 72rem;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .site-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.875rem;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-        }
-
-        .site-logo:hover {
-            text-decoration: none;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .logo-image {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            object-fit: cover;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-
-        .site-logo span {
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
-        }
-
-        .nav-paths {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .nav-path {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            position: relative;
-            padding: 0.5rem;
-            border-radius: 0.375rem;
-        }
-
-        .nav-path:hover {
-            color: var(--text-primary);
-            text-decoration: none;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .nav-path.active {
-            color: var(--active-link-color);
-        }
-
-        .nav-path.active::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--active-link-color);
-            border-radius: 2px;
-        }
-
-        @media (min-width: 768px) {
-            .header-content {
-                padding: 0 2rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .site-logo span {
-                font-size: 1rem;
-            }
-            
-            .nav-paths {
-                gap: 1.5rem;
-            }
-
-            .nav-path {
-                font-size: 0.875rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            html {
-                font-size: 15px;
-            }
-
-            body {
-                padding: calc(var(--header-height) + 1.5rem) 1rem 1.5rem;
-            }
-        }
-
-        .footer {
-            text-align: center;
-            padding: 2.5rem 0;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 4rem;
-            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.02));
-        }
-
-        .footer p {
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .footer .heart {
-            color: #e25555;
-            animation: heartbeat 1.5s ease-in-out infinite;
-        }
-
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            14% { transform: scale(1.1); }
-            28% { transform: scale(1); }
-            42% { transform: scale(1.1); }
-            70% { transform: scale(1); }
-        }
-    </style>
-</head>
+{% include head.html %}
 <body>
-    <header class="sticky-header">
-        <div class="header-content">
-            <a href="{{ '/' | relative_url }}" class="site-logo">
-                <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Logo" class="logo-image">
-                <span>Sourabh Khot</span>
-            </a>
-            <nav class="nav-paths">
-                <a href="{{ '/writing' | relative_url }}" class="nav-path {% if page.url contains '/writing' %}active{% endif %}">Writing</a>
-                <a href="{{ '/work' | relative_url }}" class="nav-path {% if page.url contains '/work' %}active{% endif %}">Work</a>
-                <a href="{{ '/projects' | relative_url }}" class="nav-path {% if page.url contains '/projects' %}active{% endif %}">Projects</a>
-            </nav>
-        </div>
-    </header>
-    {{ content }}
+  <!-- Icon sprite. Replaces the Font Awesome CDN stylesheet + its webfonts:
+       same icons, no third-party render-blocking request. Referenced with
+       <svg class="icon"><use href="#i-name"/></svg>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+      </symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24">
+        <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+        <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <path d="M15 3h6v6M10 14L21 3"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <footer class="footer">
-        <p>
-            Made with <span class="heart">❤️</span> using <a href="https://jekyllrb.com/">Jekyll</a>
-            <span style="margin: 0 0.5rem; opacity: 0.5;">•</span>
-            Sourabh Khot | All rights reserved
-        </p>
-    </footer>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{{ '/' | relative_url }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="{{ '/writing' | relative_url }}" class="nav-link {% if page.url contains '/writing' or page.layout == 'post' %}is-active{% endif %}">Writing</a>
+          <a href="{{ '/work' | relative_url }}" class="nav-link {% if page.url contains '/work' %}is-active{% endif %}">Work</a>
+          <a href="{{ '/projects' | relative_url }}" class="nav-link {% if page.url contains '/projects' %}is-active{% endif %}">Projects</a>
+        </nav>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
+                aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle"
+                aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        Made with <span class="heart" aria-hidden="true">❤️</span> using <a href="https://jekyllrb.com/">Jekyll</a>
+        <span class="footer-sep">•</span>
+        Sourabh Khot | All rights reserved
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle. Resolves the current theme from the explicit choice first,
+      // then the OS preference, so the first click always flips what you see.
+      var root = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme');
+          if (!current) {
+            current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+        });
+      }
+
+      // Mobile navigation. Which icon shows is driven off aria-expanded in CSS,
+      // so there is no markup to swap here.
+      var navToggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('site-nav');
+
+      if (navToggle && nav) {
+        navToggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+    })();
+  </script>
 </body>
-</html> 
+</html>

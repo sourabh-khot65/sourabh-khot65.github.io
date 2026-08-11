@@ -1,47 +1,141 @@
 <head>
   <meta charset="utf-8">
-  <link rel="icon" href="{{ 'assets/favicon/favicon.ico' | relative_url }}" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Basic Meta Tags -->
-  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 
-  <!-- Open Graph / Facebook -->
+  {% assign page_title = site.title %}
+  {% if page.title and page.title != 'Home' %}
+    {% assign page_title = page.title | append: ' | ' | append: site.title %}
+  {% endif %}
+  {% assign page_description = page.description | default: site.description %}
+  {% assign page_image = page.image | default: '/assets/images/og_preview_img.png' | absolute_url %}
+  {% assign page_canonical = page.url | replace: 'index.html', '' | absolute_url %}
+
+  <!-- Basic -->
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | strip_newlines | strip }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <link rel="canonical" href="{{ page_canonical }}">
+
+  <!-- Open Graph -->
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-  <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  <meta property="og:image" content="{% if page.image %}{{ page.image | absolute_url }}{% else %}{{ '/assets/images/og_preview_img.png' | absolute_url }}{% endif %}">
+  <meta property="og:url" content="{{ page_canonical }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description | strip_newlines | strip }}">
+  <meta property="og:image" content="{{ page_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.title }}, {{ site.author.role }}">
   <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="en_US">
+  {% if page.layout == 'post' %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+    <meta property="article:author" content="{{ page.author | default: site.author.name }}">
+    {% for tag in page.tags %}<meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+  {% endif %}
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@{{ site.twitter_username }}">
   <meta name="twitter:creator" content="@{{ site.twitter_username }}">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  <meta name="twitter:image" content="{% if page.image %}{{ page.image | absolute_url }}{% else %}{{ '/assets/images/og_preview_img.png' | absolute_url }}{% endif %}">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description | strip_newlines | strip }}">
+  <meta name="twitter:image" content="{{ page_image }}">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}">
+  <!-- Icons: SK monogram, matching the header .brand-mark tile. -->
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}">
   <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicon/favicon-96x96.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/assets/favicon/site.webmanifest' | relative_url }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  
-  <!-- RSS -->
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+  <!-- Feed -->
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
-  {% if jekyll.environment == 'production' and site.google_analytics %}
-    {% include google-analytics.html %}
+  <!-- Set the theme before first paint so there is no flash of the wrong palette. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) { /* private mode: fall back to prefers-color-scheme */ }
+    })();
+  </script>
+
+  {% if page.url == '/404.html' %}<meta name="robots" content="noindex, follow">{% endif %}
+
+  <!-- Structured data. Person + WebSite on ordinary pages, BlogPosting on posts. -->
+  {% if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page_description | strip_newlines | strip | jsonify }},
+    "image": {{ page_image | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.date | date_to_xmlschema }}",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page_canonical | jsonify }} },
+    "author": {
+      "@type": "Person",
+      "name": {{ page.author | default: site.author.name | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }}
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": {{ site.author.name | jsonify }}
+    }{% if page.tags.size > 0 %},
+    "keywords": {{ page.tags | join: ', ' | jsonify }}{% endif %}
+  }
+  </script>
+  {% else %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": {{ site.author.name | jsonify }},
+        "jobTitle": {{ site.author.role | jsonify }},
+        "url": {{ site.url | append: '/' | jsonify }},
+        "email": {{ site.email | prepend: 'mailto:' | jsonify }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "worksFor": { "@type": "Organization", "name": {{ site.author.company | jsonify }} },
+        "sameAs": [
+          "https://github.com/{{ site.github_username }}",
+          "https://linkedin.com/in/{{ site.linkedin_username }}",
+          "https://x.com/{{ site.twitter_username }}"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": {{ site.title | jsonify }},
+        "url": {{ site.url | append: '/' | jsonify }},
+        "description": {{ site.description | strip_newlines | strip | jsonify }},
+        "author": { "@type": "Person", "name": {{ site.author.name | jsonify }} },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
   {% endif %}
-</head> 
+
+  <!-- Fonts. Icons are inline SVG (see the sprite in default.html), so there is
+       no icon-font CDN to block rendering. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
