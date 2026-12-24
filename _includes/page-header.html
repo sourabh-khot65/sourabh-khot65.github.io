@@ -1,0 +1,13 @@
+{% comment %}
+  Opening field for every interior page. Its colour comes from `ink` in the
+  page's front matter (see "Section inks" in main.css).
+{% endcomment %}
+<header class="field page-header">
+    <div class="suit" aria-hidden="true"><div class="web"></div></div>
+    <div class="container field-copy">
+        {{ include.back }}
+        <h1>{{ include.title }}</h1>
+        {% if include.intro %}<p>{{ include.intro }}</p>{% endif %}
+        {{ include.meta }}
+    </div>
+</header>

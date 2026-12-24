@@ -23,8 +23,8 @@ layout: none
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#d0103a",
+  "background_color": "#d0103a",
   "display": "standalone",
   "start_url": "{{ '/' | relative_url }}"
 }

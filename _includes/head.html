@@ -44,19 +44,19 @@
   <meta name="twitter:description" content="{{ page_description | strip_newlines | strip }}">
   <meta name="twitter:image" content="{{ page_image }}">
 
-  <!-- Icons: SK monogram, matching the header .brand-mark tile. -->
+  <!-- Icons: the spider emblem, matching the header .brand-mark tile. -->
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}">
   <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicon/favicon-96x96.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/assets/favicon/site.webmanifest' | relative_url }}">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0d24" media="(prefers-color-scheme: dark)">
 
   <!-- Feed -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
-  <!-- Set the theme before first paint so there is no flash of the wrong palette. -->
+  <!-- Runs before first paint, so there is no flash of the wrong palette. -->
   <script>
     (function () {
       try {
@@ -65,6 +65,13 @@
           document.documentElement.setAttribute('data-theme', stored);
         }
       } catch (e) { /* private mode: fall back to prefers-color-scheme */ }
+
+      // Page transitions: a header that is scrolled out of view takes no part.
+      ['pageswap', 'pagereveal'].forEach(function (type) {
+        addEventListener(type, function () {
+          document.documentElement.classList.toggle('is-below', scrollY > 400);
+        });
+      });
     })();
   </script>
 
@@ -135,7 +142,7 @@
        no icon-font CDN to block rendering. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

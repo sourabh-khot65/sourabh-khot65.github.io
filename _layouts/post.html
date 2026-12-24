@@ -1,16 +1,12 @@
 ---
 layout: default
 ---
-<article class="page container post">
-    <nav class="back-nav">
-        <a href="{{ '/writing' | relative_url }}" class="back-link">
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> All posts
-        </a>
-    </nav>
-
-    <header class="post-header">
-        <h1 class="post-title">{{ page.title }}</h1>
-        <div class="post-meta">
+{% capture back %}<nav class="back-nav">
+            <a href="{{ '/writing' | relative_url }}" class="back-link">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> All posts
+            </a>
+        </nav>{% endcapture %}
+{% capture meta %}<div class="post-meta">
             <time datetime="{{ page.date | date_to_xmlschema }}">
                 {{ page.date | date: "%B %-d, %Y" }}
             </time>
@@ -24,37 +20,41 @@ layout: default
                 {% endfor %}
             </div>
             {% endif %}
-        </div>
-    </header>
+        </div>{% endcapture %}
+<article class="post">
+{% include page-header.html back=back title=page.title meta=meta %}
 
-    <div class="post-content">
+<div class="page container">
+    <div class="split">
+        <div class="post-content">
         {{ content }}
+        </div>
     </div>
 
-    <footer class="post-footer">
-        <a href="{{ '/writing' | relative_url }}" class="back-link">
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> All posts
-        </a>
-
-        {% comment %}
-          site.posts is newest-first, so page.next is the NEWER post and
-          page.previous the older one. Labelled that way round deliberately.
-        {% endcomment %}
+    {% comment %}
+      site.posts is newest-first, so page.next is the NEWER post and
+      page.previous the older one. Labelled that way round deliberately.
+    {% endcomment %}
+    <footer>
         {% if page.next or page.previous %}
-        <nav class="post-nav {% if page.next and page.previous %}has-both{% endif %}" aria-label="More posts">
+        <nav aria-label="More posts">
             {% if page.next %}
-            <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
-                <span class="post-nav-dir">Newer post</span>
-                <span class="post-nav-title">{{ page.next.title }}</span>
-            </a>
+            <div class="row ruled">
+                <p class="row-label" id="newer">Newer post</p>
+                <p class="row-title"><a href="{{ page.next.url | relative_url }}" aria-describedby="newer">{{ page.next.title }}</a></p>
+            </div>
             {% endif %}
             {% if page.previous %}
-            <a class="post-nav-link is-older" href="{{ page.previous.url | relative_url }}">
-                <span class="post-nav-dir">Older post</span>
-                <span class="post-nav-title">{{ page.previous.title }}</span>
-            </a>
+            <div class="row ruled">
+                <p class="row-label" id="older">Older post</p>
+                <p class="row-title"><a href="{{ page.previous.url | relative_url }}" aria-describedby="older">{{ page.previous.title }}</a></p>
+            </div>
             {% endif %}
         </nav>
         {% endif %}
+        <p class="list-end ruled"><a href="{{ '/writing' | relative_url }}" class="back-link">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> All posts
+        </a></p>
     </footer>
+</div>
 </article>

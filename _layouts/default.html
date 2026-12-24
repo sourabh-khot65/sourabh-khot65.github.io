@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 {% include head.html %}
-<body>
+<body class="ink-{{ page.ink | default: 'white' }}">
   <!-- Icon sprite. Replaces the Font Awesome CDN stylesheet + its webfonts:
        same icons, no third-party render-blocking request. Referenced with
        <svg class="icon"><use href="#i-name"/></svg>. -->
@@ -39,20 +39,21 @@
         <rect x="2" y="2" width="20" height="20" rx="5"/>
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>
       </symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+      <symbol id="i-x" viewBox="-2 -2 28 28"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
       <symbol id="i-external" viewBox="0 0 24 24">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
         <path d="M15 3h6v6M10 14L21 3"/>
       </symbol>
+      <symbol id="i-spider" viewBox="0 0 64 64"><path d="M33 28L22.5 21.5L18.5 5L25 18.5L33 22zM32 30.5L14.5 26.5L4.5 13L16.5 22.5L32 25.5zM32 29L15.5 37L5.5 54L12 33L32 25zM33 35L24 45L20.5 60.5L19.5 43L31 30zM32 15.5L37 20L35 28.5L38.5 36L32 55L25.5 36L29 28.5L27 20z"/><path d="M31 28L41.5 21.5L45.5 5L39 18.5L31 22zM32 30.5L49.5 26.5L59.5 13L47.5 22.5L32 25.5zM32 29L48.5 37L58.5 54L52 33L32 25zM31 35L40 45L43.5 60.5L44.5 43L33 30z"/></symbol>
     </defs>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="header-inner">
+    <div class="container header-inner">
       <a href="{{ '/' | relative_url }}" class="brand">
-        <span class="brand-mark" aria-hidden="true">SK</span>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-spider"/></svg>
         <span class="brand-name">{{ site.title }}</span>
       </a>
 
@@ -82,13 +83,22 @@
     {{ content }}
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>
-        Made with <span class="heart" aria-hidden="true">❤️</span> using <a href="https://jekyllrb.com/">Jekyll</a>
-        <span class="footer-sep">•</span>
-        Sourabh Khot | All rights reserved
-      </p>
+  <footer class="field site-footer">
+    <div class="suit" aria-hidden="true"><div class="web"></div></div>
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>Get in touch</h2>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Pune, Maharashtra</p>
+        </div>
+        <div>
+          <a class="footer-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <div class="footer-links">
+            {% include social-links.html words=true %}
+          </div>
+        </div>
+      </div>
+      <p class="colophon">© {{ site.time | date: '%Y' }} {{ site.title }} <span>•</span> Made with <a href="https://jekyllrb.com/">Jekyll</a></p>
     </div>
   </footer>
 
@@ -98,6 +108,31 @@
       // then the OS preference, so the first click always flips what you see.
       var root = document.documentElement;
       var toggle = document.getElementById('theme-toggle');
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var switching;
+
+      // The new suit spreads from the button in a circle.
+      function spread(change) {
+        if (!document.startViewTransition || calm.matches) return change();
+
+        root.classList.add('is-switching');
+        var transition = switching = document.startViewTransition(change);
+        transition.ready.then(function () {
+          var box = toggle.getBoundingClientRect();
+          var x = box.left + box.width / 2;
+          var y = box.top + box.height / 2;
+          var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          var at = 'px at ' + x + 'px ' + y + 'px)';
+          root.animate({ clipPath: ['circle(0' + at, 'circle(' + r + at] }, {
+            duration: 600,
+            easing: getComputedStyle(root).getPropertyValue('--ease'),
+            pseudoElement: '::view-transition-new(root)'
+          });
+        }).catch(function () { /* skipped by the next click */ });
+        transition.finished.finally(function () {
+          if (switching === transition) root.classList.remove('is-switching');
+        });
+      }
 
       if (toggle) {
         toggle.addEventListener('click', function () {
@@ -106,8 +141,23 @@
             current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           }
           var next = current === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
+          spread(function () { root.setAttribute('data-theme', next); });
           try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+        });
+      }
+
+      // Rules shoot out once, as they come into view (.is-off in main.css).
+      if (window.IntersectionObserver && !calm.matches) {
+        var seen = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.remove('is-off');
+            seen.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.ruled').forEach(function (el) {
+          el.classList.add('is-off');
+          seen.observe(el);
         });
       }
 
@@ -177,12 +227,13 @@
       if (article) {
         var bar = document.createElement('div');
         bar.className = 'read-progress';
+        bar.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-spider"/></svg>';
         document.body.appendChild(bar);
 
         var update = function () {
           var max = document.documentElement.scrollHeight - window.innerHeight;
           var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-          bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+          bar.style.transform = 'translateX(' + (Math.min(100, Math.max(0, pct)) - 100) + '%)';
         };
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);

@@ -1,52 +1,80 @@
 ---
 layout: default
+ink: blue
 title: Work
 description: "Software Engineer building scalable systems and efficient solutions."
 ---
 
+{% include page-header.html title="Work Experience" intro="Software Engineer with nearly three years building and operating production systems in Java and Go, with end-to-end ownership of features from requirements through deployment and hypercare. Applies AI-assisted engineering to accelerate delivery while maintaining engineering standards." %}
+
 <div class="page container">
-    <div class="section-intro">
-        <h1>Work Experience</h1>
-        <p>Software Engineer building scalable systems and efficient solutions.</p>
-    </div>
-
-    <div class="timeline">
-        <div class="job">
-            <div class="job-header">
-                <div class="job-title">
-                    <h2>SDE 1</h2>
-                    <span class="company">Nonstop IO Pvt Ltd.</span>
-                </div>
-                <time class="duration">May 2025 – Present </time>
-            </div>
-
-            <ul class="achievements">
-                <li>Created a web scraping tool using Python and Streamlit to collect and display data from an e-commerce website.</li>
-                <li>Set up Google Cloud Functions to track website visitors by IP address and store the data in Firestore.</li>
-                <li>Built an internal company portal using NestJS and Supabase with role-based access control, and deployed it on Vercel.</li>
-            </ul>
+    {% for role in site.data.roles %}
+    <article class="entry split ruled job" id="{{ role.dates | slugify }}">
+        <div class="entry-header">
+            <h2>{{ role.title }}</h2>
+            <p class="company">{{ role.company }}</p>
+            <p class="duration">{{ role.dates }}</p>
         </div>
+        <ul class="achievements">
+            {% for point in role.points %}<li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    {% endfor %}
 
-        <div class="job">
-            <div class="job-header">
-                <div class="job-title">
-                    <h2>Software Engineer</h2>
-                    <span class="company">Tacitbase</span>
-                </div>
-                <time class="duration">January 2024 – May 2025 </time>
+    <section class="entry split ruled">
+        <h2 class="entry-header">Technical Skills</h2>
+        <dl class="entry-body skills">
+            <div>
+                <dt>Languages</dt>
+                <dd>Java, Go, TypeScript/JavaScript</dd>
             </div>
+            <div>
+                <dt>Backend</dt>
+                <dd>Spring Boot, Spring Security, Gin, NestJS, REST APIs, microservices, Liquibase</dd>
+            </div>
+            <div>
+                <dt>Databases</dt>
+                <dd>PostgreSQL, SQL Server, MongoDB, Typesense</dd>
+            </div>
+            <div>
+                <dt>Cloud &amp; DevOps</dt>
+                <dd>Azure (Key Vault), GCP (Cloud Functions), AWS (S3, EC2), Docker, GitHub Actions, CI/CD</dd>
+            </div>
+            <div>
+                <dt>Reliability &amp; Observability</dt>
+                <dd>OpenTelemetry, Jaeger, Grafana, distributed tracing, production debugging</dd>
+            </div>
+            <div>
+                <dt>Security</dt>
+                <dd>OAuth 2.0, OIDC (Auth0), JWT, RBAC, secrets management</dd>
+            </div>
+            <div>
+                <dt>AI</dt>
+                <dd>LLM integrations, RAG, OpenAI APIs, MCP (server author), Claude Code</dd>
+            </div>
+        </dl>
+    </section>
 
-            <ul class="achievements">
-                <li>Drove end-to-end feature development across all phases of the SDLC - requirements, architecture, implementation, and testing - resulting in faster release cycles and improved product stability.</li>
-                <li>Implemented backend services using Go, Microservices, and PostgreSQL, following clean code principles and RESTful architecture to improve system responsiveness and maintainability.</li>
-                <li>Integrated Typesense to deliver high-speed and accurate search functionality across large volumes of data using optimized data reindexing strategies.</li>
-                <li>Engineered AI-powered resume ranking using OpenAI API, streamlining hiring workflows by filtering out irrelevant applications.</li>
-                <li>Organized and led weekly user feedback meetings to identify areas for improvement in product features, resulting in a more effective and user-friendly solution.</li>
-                <li>Integrated OpenTelemetry into microservices to enable efficient performance monitoring and debugging.</li>
-                <li>Rapidly designed and implemented an admin portal using React.js, empowering stakeholders with seamless access to key operational insights about the product.</li>
-                <li>Designed and implemented a Slack app-based alerting system with OAuth authentication to handle complex recruitment related actions, improving workflow efficiency.</li>
-                <li>Built a single-click local development setup for 20+ microservices, drastically reducing onboarding time and improving developer productivity.</li>
-            </ul>
+    <section class="entry split ruled">
+        <h2 class="entry-header">Recognition</h2>
+        <div class="entry-body recognition">
+            <div class="field award">
+                <div class="suit" aria-hidden="true"><div class="web"></div></div>
+                <h3>Impact Award</h3>
+                <p><strong>Nonstop IO Technologies (2026)</strong></p>
+                <p>Company-wide annual award for ownership and impact.</p>
+            </div>
+            <p>Delivered internal engineering talks on OpenTelemetry, database replication, and developer tooling.</p>
         </div>
-    </div>
+    </section>
+
+    <section class="entry split ruled">
+        <h2 class="entry-header">Education</h2>
+        <div class="entry-body">
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p class="company">KIT's College of Engineering, Kolhapur</p>
+            <p class="duration">Aug 2020 – Apr 2024</p>
+        </div>
+    </section>
 </div>
