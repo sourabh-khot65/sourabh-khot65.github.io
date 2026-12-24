@@ -70,7 +70,8 @@ Things worth knowing before editing:
   the black one. Red and blue never touch: keep night or white between them.
 - **Two edges align every page.** Headings, dates and labels start at the
   container's left; body text starts at the second column (`--split`). Use `.split`
-  for a section, `.row` for a list item and `.ruled` for the heavy rule on top.
+  for a section, `.row` for a list item and `.ruled` for the rule on top: heavy for a
+  section, a hairline between rows.
   Below 56rem there is one edge.
 - **The web is one file,** `assets/images/web.svg`, used as a CSS mask by `.web`
   so it takes the section's ink. Its anchor is the centre of the drawing; place it

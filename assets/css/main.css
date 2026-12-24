@@ -260,7 +260,7 @@ hr { border: 0; border-top: var(--rule); margin: 3rem 0; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem var(--gutter); }
 
-/* A heavy rule along the top. It is drawn, not a border, so that it can shoot out
+/* A rule along the top: heavy, or a hairline inside a list. It is drawn, not a border, so that it can shoot out
    from edge A (see .is-off in section 12). */
 .ruled { position: relative; padding-top: 2rem; }
 
@@ -283,12 +283,16 @@ hr { border: 0; border-top: var(--rule); margin: 3rem 0; }
   transition: transform var(--quick) var(--ease);
 }
 
+/* Heavy rules open a section; hairlines part what is inside it. */
+.row + .row::before,
+.list-end::before { height: 1px; background: var(--text-muted); }
+
 .row:is(:hover, :has(:focus-visible))::after,
 .project-card:is(:hover, :has(:focus-visible)) .project-header::after { transform: none; }
 
 /* One row for roles, posts and post navigation: label on A, the rest on B. */
 .row { display: grid; gap: 0.5rem var(--gutter); padding-bottom: 2rem; }
-section > .row:last-child { border-bottom: var(--rule); }
+section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .row a { background-image: none; }
 .row-label { font-weight: 700; }
 .row-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-content: start; }
