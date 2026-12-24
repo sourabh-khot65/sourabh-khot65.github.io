@@ -67,7 +67,7 @@ Things worth knowing before editing:
   default is `white`) in its front matter. That colours the opening field, its web
   the footer and the active nav link; the sets are under "Section inks" in
   `main.css`. In dark mode `red` and `night` trade places, so the red suit becomes
-  the black one. Red and blue never touch: keep night or white between them.
+  the black one, and `white` turns black with a white web. Red and blue never touch: keep night or white between them.
 - **Two edges align every page.** Headings, dates and labels start at the
   container's left; body text starts at the second column (`--split`). Use `.split`
   for a section, `.row` for a list item and `.ruled` for the rule on top: heavy for a
@@ -112,6 +112,6 @@ Things worth knowing before editing:
   stay in the light theme.
 - The `--ink-*` colours are fixed in both themes. For red text on the page use
   `--red`, which lightens in dark mode; `--ink-red` fails contrast there. Text on a
-  field uses `--on-field`, which has to stay readable over the web too.
+  field uses `--on-field`; keep it clear of the web (only the home title overlaps it).
 - GitHub Pages builds this site with its own Jekyll (3.x) since the deploy
   workflow was removed, so it may differ slightly from local Jekyll 4.4.1.

@@ -31,7 +31,9 @@
   --text-muted: #4a4868;
   --line: #14122b;
   --red: #d0103a;
-  --white-suit: #ffffff;
+  --white-suit: #ffffff; /* white with a red web by day, black with a white one in the dark */
+  --white-suit-text: #14122b;
+  --white-suit-web: #d0103a;
   --suit: #d0103a;       /* the red suit by day, the black suit in the dark */
   --suit-alt: #14122b;
 
@@ -72,7 +74,9 @@
     --text-muted: light-dark(#4a4868, #b4b6d9);
     --line: light-dark(#14122b, #f1f3ff);
     --red: light-dark(#d0103a, #ff5c74);
-    --white-suit: light-dark(#ffffff, #c6cae0); /* full white glares in the dark */
+    --white-suit: light-dark(#ffffff, #14122b);
+    --white-suit-text: light-dark(#14122b, #f8faff);
+    --white-suit-web: light-dark(#d0103a, #f8faff);
     --suit: light-dark(#d0103a, #14122b);
     --suit-alt: light-dark(#14122b, #d0103a);
   }
@@ -82,13 +86,13 @@
 
 /* Section inks: each section wears a suit. A page picks one with `ink:` in its
    front matter; it colours the opening field and the active nav link.
-   --on-field must stay readable over both --field and --web, because titles
-   overlap the web. Body-size text never does. --side is the webbed panel, where
-   it differs from the field. Red and night trade places in the dark. */
+   Only the home title overlaps its web, so on red --on-field must stay readable
+   over --web too. --side is the webbed panel, where it differs from the field.
+   Red and night trade places in the dark, and white turns black. */
 .ink-red   { --field: var(--suit);       --on-field: var(--ink-white); --web: var(--suit-alt); }
 .ink-blue  { --field: var(--ink-blue);   --on-field: var(--ink-white); --web: var(--ink-night); --side: var(--ink-red); }
 .ink-night { --field: var(--suit-alt);   --on-field: var(--ink-white); --web: var(--suit); }
-.ink-white { --field: var(--white-suit); --on-field: var(--ink-night); --web: var(--ink-red); }
+.ink-white { --field: var(--white-suit); --on-field: var(--white-suit-text); --web: var(--white-suit-web); }
 
 /* --------------------------------------------------------------------------
    2. Reset & base
