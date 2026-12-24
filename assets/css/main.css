@@ -668,6 +668,7 @@ section > .row:last-child { border-bottom: var(--rule); }
 
 .award .suit { --r: 32rem; --cx: calc(100% + 6rem); --cy: -19rem; --w: 48rem; --x: 84%; --y: 12%; }
 .award h3 { font-size: var(--step-2); margin-bottom: 0.5rem; }
+.award a { color: inherit; }
 
 /* --------------------------------------------------------------------------
    8. Projects
