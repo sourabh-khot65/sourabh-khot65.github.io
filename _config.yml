@@ -72,6 +72,7 @@ exclude:
   - node_modules/
   - vendor/
   - _script/
+  - bin/
   - README.md
   # Leftover `jekyll new` scaffold. Only Jekyll-site/_posts is real content, and
   # Jekyll finds that by recursing on its own. Everything else in there either
