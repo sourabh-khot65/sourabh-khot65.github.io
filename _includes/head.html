@@ -143,11 +143,10 @@
   </script>
   {% endif %}
 
-  <!-- Fonts. Icons are inline SVG (see the sprite in default.html), so there is
-       no icon-font CDN to block rendering. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <!-- Fonts: the two on every page's first screen. All are declared at the top of
+       main.css. Icons are inline SVG (see the sprite in default.html). -->
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/dela-gothic-one.woff2' | relative_url }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/sofia-sans.woff2' | relative_url }}" crossorigin>
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
