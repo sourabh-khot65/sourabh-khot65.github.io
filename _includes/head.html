@@ -3,7 +3,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  {% assign page_title = site.title %}
+  {% assign page_title = site.title | append: ' | ' | append: site.author.role %}
   {% if page.title and page.title != 'Home' %}
     {% assign page_title = page.title | append: ' | ' | append: site.title %}
   {% endif %}
@@ -108,7 +108,9 @@
     "@graph": [
       {
         "@type": "Person",
+        "@id": {{ site.url | append: '/#person' | jsonify }},
         "name": {{ site.author.name | jsonify }},
+        "description": {{ site.description | strip_newlines | strip | jsonify }},
         "jobTitle": {{ site.author.role | jsonify }},
         "url": {{ site.url | append: '/' | jsonify }},
         "email": {{ site.email | prepend: 'mailto:' | jsonify }},
@@ -119,6 +121,9 @@
           "addressCountry": "IN"
         },
         "worksFor": { "@type": "Organization", "name": {{ site.author.company | jsonify }} },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "KIT's College of Engineering, Kolhapur" },
+        "award": "Impact Award, Nonstop IO Technologies (2026)",
+        "knowsAbout": ["Backend engineering", "Microservices", "REST APIs", "PostgreSQL", "Observability", "LLM integrations", "Model Context Protocol"],
         "sameAs": [
           "https://github.com/{{ site.github_username }}",
           "https://linkedin.com/in/{{ site.linkedin_username }}",
@@ -130,7 +135,7 @@
         "name": {{ site.title | jsonify }},
         "url": {{ site.url | append: '/' | jsonify }},
         "description": {{ site.description | strip_newlines | strip | jsonify }},
-        "author": { "@type": "Person", "name": {{ site.author.name | jsonify }} },
+        "author": { "@id": {{ site.url | append: '/#person' | jsonify }} },
         "inLanguage": "en"
       }
     ]
