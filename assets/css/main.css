@@ -569,7 +569,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .project-link {
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
+  height: 2.75rem; /* not aspect-ratio: Safari 18 then leaves the icon at the top */
   background-color: var(--text);
   color: var(--paper);
   --strand: var(--ink-red);
