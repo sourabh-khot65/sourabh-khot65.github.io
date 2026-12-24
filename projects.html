@@ -1,18 +1,47 @@
 ---
 layout: default
+ink: night
 title: Projects
-description: "A collection of my technical projects and experiments."
+description: "Projects by Sourabh Khot: InTandem, roamr, the One Billion Row Challenge, AI-powered job recommendation and a Typesense MCP server."
 ---
 
-<div class="page container">
-    <div class="section-intro">
-        <h1>Projects</h1>
-        <p>A collection of my technical projects and experiments.</p>
-    </div>
+{% include page-header.html title="Projects" intro="A collection of my technical projects and experiments." %}
 
+<div class="page container">
     <div class="projects-grid">
+        <article class="project-card is-lead">
+            <svg class="project-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs><clipPath id="left"><path d="M0 0H336L264 400H0z"/></clipPath><clipPath id="right"><path d="M336 0H600V400H264z"/></clipPath></defs><rect class="f-night" width="600" height="400"/><path class="f-red" d="M0 0H330L258 400H0z"/>
+                <g clip-path="url(#left)"><path class="s-night pull" style="transform-origin: 150px 140px" stroke-width="5" d="M150 140L836 279M150 140L708 563M150 140L469 763M150 140L167 840M150 140L-138 778M150 140L-386 590M150 140L-528 312M150 140L-536 1M150 140L-408 -283M150 140L-169 -483M150 140L133 -560M150 140L438 -498M150 140L686 -310M150 140L828 -32M219 154Q201 163 206 182Q186 183 182 202Q164 194 152 210Q139 195 121 204Q116 185 96 185Q100 166 82 157Q94 141 81 126Q99 117 94 98Q114 97 118 78Q136 86 148 70Q161 85 179 76Q184 95 204 95Q200 114 218 123Q206 139 219 154M273 165Q241 181 250 216Q214 217 207 251Q175 237 153 265Q130 238 99 254Q90 220 54 220Q61 186 29 171Q50 142 27 115Q59 99 50 64Q86 63 93 29Q125 43 147 15Q170 42 201 26Q210 60 246 60Q239 94 271 109Q250 138 273 165M341 179Q292 204 305 258Q250 260 239 314Q188 291 155 335Q119 293 70 318Q56 264 1 265Q11 211 -39 188Q-6 144 -41 101Q8 76 -5 22Q50 20 61 -34Q112 -11 145 -55Q181 -13 230 -38Q244 16 299 15Q289 69 339 92Q306 136 341 179M424 196Q354 232 373 309Q294 312 278 389Q205 357 157 420Q105 360 35 395Q15 318 -65 320Q-49 242 -121 209Q-74 145 -124 84Q-54 48 -73 -29Q6 -32 22 -109Q95 -77 143 -140Q195 -80 265 -115Q285 -38 365 -40Q349 38 421 71Q374 135 424 196M522 215Q427 265 453 370Q345 373 323 478Q225 435 159 520Q90 438 -6 486Q-34 382 -141 384Q-121 279 -218 234Q-154 147 -222 65Q-127 15 -153 -90Q-45 -93 -23 -198Q75 -155 141 -240Q210 -158 306 -206Q334 -102 441 -104Q421 1 518 46Q454 133 522 215"/></g><g clip-path="url(#right)"><path class="s-red pull" style="transform-origin: 450px 140px" stroke-width="5" d="M450 140L1147 210M450 140L1047 505M450 140L830 728M450 140L537 835M450 140L227 803M450 140L-39 641M450 140L-208 379M450 140L-247 70M450 140L-147 -225M450 140L70 -448M450 140L363 -555M450 140L673 -523M450 140L939 -361M450 140L1108 -99M520 147Q503 158 510 177Q490 179 488 199Q469 193 459 209Q444 196 428 206Q421 188 401 190Q403 170 384 164Q394 147 380 133Q397 122 390 103Q410 101 412 81Q431 87 441 71Q456 84 472 74Q479 92 499 90Q497 110 516 116Q506 133 520 147M574 152Q545 172 557 205Q522 210 518 245Q484 234 466 264Q440 240 410 258Q398 225 363 229Q366 194 333 183Q351 152 326 128Q355 108 343 75Q378 70 382 35Q416 46 434 16Q460 40 490 22Q502 55 537 51Q534 86 567 97Q549 128 574 152M644 159Q598 190 616 242Q562 249 556 304Q503 287 474 333Q434 295 388 325Q369 273 314 280Q319 225 267 207Q295 159 256 121Q302 90 284 38Q338 31 344 -24Q397 -7 426 -53Q466 -15 512 -45Q531 7 586 0Q581 55 633 73Q605 121 644 159M729 168Q662 211 689 286Q610 296 602 375Q527 351 485 418Q428 363 361 405Q333 331 254 340Q262 261 187 236Q228 168 171 112Q238 69 211 -6Q290 -16 298 -95Q373 -71 415 -138Q472 -83 539 -125Q567 -51 646 -60Q638 19 713 44Q672 112 729 168M828 178Q738 237 774 338Q668 352 656 459Q554 426 497 517Q420 442 329 500Q291 399 185 412Q195 305 93 270Q148 178 72 102Q162 43 126 -58Q232 -72 244 -179Q346 -146 403 -237Q480 -162 571 -220Q609 -119 715 -132Q705 -25 807 10Q752 102 828 178"/></g>
+                <path class="s-white" stroke-width="7" d="M150 140Q175 106 200 140Q225 174 250 140Q275 106 300 140Q325 174 350 140Q375 106 400 140Q425 174 450 140M150 140Q175 174 200 140Q225 106 250 140Q275 174 300 140Q325 106 350 140Q375 174 400 140Q425 106 450 140M150 140V246H190M450 140V282H410"/>
+                <g class="f-white"><circle cx="150" cy="140" r="30"/><circle cx="450" cy="140" r="30"/><path d="M180 214H420V350H180z"/></g>
+                <path class="s-night" stroke-width="5" d="M244 246H396M244 282H396M268 318H396M212 246V318H244"/><g class="f-red"><circle cx="212" cy="246" r="11"/><circle cx="212" cy="282" r="11"/></g><circle class="s-night" stroke-width="5" cx="256" cy="318" r="9"/>
+                <text style="stroke: var(--ink-red)" x="150" y="92">Claude Code</text><text style="stroke: var(--ink-night)" x="450" y="92">Claude Code</text>
+            </svg>
+            <div class="project-header ruled">
+                <h2>InTandem</h2>
+                <div class="project-links">
+                    <a href="https://github.com/sourabh-khot65/tandem" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View InTandem on GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                    </a>
+                </div>
+            </div>
+            <p class="project-description">Designed and built a multi-agent collaboration system for Claude Code as an MCP server (TypeScript, on npm): end-to-end encrypted peer messaging, a dependency-aware shared task board, structured findings, and peer discovery, with no external infrastructure.</p>
+            <div class="tags">
+                <span>TypeScript</span>
+                <span>WebSocket</span>
+                <span>MCP</span>
+                <span>Multi-agent</span>
+            </div>
+        </article>
+
         <article class="project-card">
-            <div class="project-header">
+            <svg class="project-art" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+                <rect class="f-red" width="600" height="400"/><g class="pull pull-y" style="transform-origin: 300px 233px"><path class="s-night" stroke-width="10" d="M120 122C300 122 300 344 480 344M120 196C300 196 300 196 480 196M120 344C300 344 300 270 480 270"/><path class="s-white" stroke-width="16" d="M120 270C300 270 300 122 480 122"/>
+                <g class="f-night"><circle cx="120" cy="122" r="20"/><circle cx="120" cy="196" r="20"/><circle cx="120" cy="344" r="20"/><circle cx="480" cy="344" r="20"/><circle cx="480" cy="196" r="20"/><circle cx="480" cy="270" r="20"/></g><g class="f-white"><circle cx="120" cy="270" r="20"/><circle cx="480" cy="122" r="30"/></g></g>
+                <text x="120" y="70">Signal</text><text x="480" y="70">Score</text>
+            </svg>
+            <div class="project-header ruled">
                 <h2>roamr</h2>
                 <div class="project-links">
                     <a href="https://sourabh-khot65.github.io/roamr/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Visit the roamr website">
@@ -23,50 +52,63 @@ description: "A collection of my technical projects and experiments."
                     </a>
                 </div>
             </div>
-            <p class="project-description">Find the best WiFi network for where you are: scores every saved network for real-world quality, not just signal bars. Installable via Homebrew and Scoop.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Go</span>
-                <span class="tech-tag">Swift</span>
-                <span class="tech-tag">CLI</span>
-                <span class="tech-tag">macOS</span>
-                <span class="tech-tag">Homebrew</span>
+            <p class="project-description">Cross-platform Go CLI that ranks WiFi networks on band, standard, and channel congestion rather than signal bars; shipped via Homebrew and Scoop with GitHub Actions CI.</p>
+            <div class="tags">
+                <span>Go</span>
+                <span>Swift</span>
+                <span>CLI</span>
+                <span>macOS</span>
+                <span>Homebrew</span>
             </div>
         </article>
 
         <article class="project-card">
-            <div class="project-header">
-                <h2>tandem</h2>
+            <svg class="project-art" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+                <rect class="f-night" width="600" height="400"/><g class="pull pull-y" style="transform-origin: 300px 200px"><path class="s-red" stroke-width="7" d="M120 200C200 200 200 56 300 56S400 200 480 200M120 200C200 200 200 92 300 92S400 200 480 200M120 200C200 200 200 128 300 128S400 200 480 200M120 200C200 200 200 164 300 164S400 200 480 200M120 200C200 200 200 200 300 200S400 200 480 200M120 200C200 200 200 236 300 236S400 200 480 200M120 200C200 200 200 272 300 272S400 200 480 200M120 200C200 200 200 308 300 308S400 200 480 200M120 200C200 200 200 344 300 344S400 200 480 200"/><g class="f-red"><circle cx="300" cy="56" r="12"/><circle cx="300" cy="92" r="12"/><circle cx="300" cy="128" r="12"/><circle cx="300" cy="164" r="12"/><circle cx="300" cy="200" r="12"/><circle cx="300" cy="236" r="12"/><circle cx="300" cy="272" r="12"/><circle cx="300" cy="308" r="12"/><circle cx="300" cy="344" r="12"/></g></g>
+                <path class="s-white" stroke-width="16" d="M0 200H120M480 200H600"/><g class="f-white"><circle cx="120" cy="200" r="28"/><circle cx="480" cy="200" r="28"/></g>
+                <text x="120" y="150">Split</text><text x="480" y="150">Merge</text>
+            </svg>
+            <div class="project-header ruled">
+                <h2>One Billion Row Challenge</h2>
                 <div class="project-links">
-                    <a href="https://github.com/sourabh-khot65/tandem" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View tandem on GitHub">
+                    <a href="https://github.com/sourabh-khot65/1brc" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View One Billion Row Challenge on GitHub">
                         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                     </a>
                 </div>
             </div>
-            <p class="project-description">Real-time multi-agent collaboration for Claude Code. Connect up to 5 sessions with E2E encrypted messaging, shared task boards, and structured findings.</p>
-            <div class="project-tech">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">WebSocket</span>
-                <span class="tech-tag">MCP</span>
-                <span class="tech-tag">Multi-agent</span>
+            <p class="project-description">Parallel aggregation of a 1B-row file in Go with goroutines and channels, iterating on CPU and memory profiles from <code>pprof</code> to remove bottlenecks.</p>
+            <div class="tags">
+                <span>Go</span>
+                <span>Goroutines</span>
+                <span>Channels</span>
+                <span>pprof</span>
             </div>
         </article>
 
         <article class="project-card">
-            <div class="project-header">
+            <svg class="project-art" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+                <rect class="f-night" width="600" height="400"/><g class="pull" style="transform-origin: 230px 220px"><g class="s-red" stroke-width="5"><circle cx="230" cy="220" r="140"/><circle cx="230" cy="220" r="230"/><circle cx="230" cy="220" r="330"/><circle cx="230" cy="220" r="440"/></g>
+                <path class="s-white" stroke-width="10" d="M230 220L325 150M230 220L320 280M230 220L140 160"/><g class="f-white"><circle cx="325" cy="150" r="20"/><circle cx="320" cy="280" r="20"/><circle cx="140" cy="160" r="20"/></g><g class="f-night" stroke="#f8faff" stroke-width="5"><circle cx="430" cy="120" r="11"/><circle cx="510" cy="190" r="11"/><circle cx="420" cy="290" r="11"/><circle cx="540" cy="330" r="11"/><circle cx="40" cy="60" r="11"/><circle cx="52" cy="300" r="11"/><circle cx="320" cy="36" r="11"/><circle cx="170" cy="372" r="11"/><circle cx="350" cy="372" r="11"/><circle cx="566" cy="56" r="11"/></g></g><circle class="f-red" cx="230" cy="220" r="34" stroke="#f8faff" stroke-width="8"/><text x="205" y="292">Resume</text>
+            </svg>
+            <div class="project-header ruled">
                 <h2>AI-Powered Job Recommendation</h2>
             </div>
             <p class="project-description">Developed an AI-based job recommendation system using open-source LLMs (Ollama), RAG, and vector databases to suggest relevant jobs from resumes and reduce manual screening.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Go</span>
-                <span class="tech-tag">LLMs</span>
-                <span class="tech-tag">RAG</span>
-                <span class="tech-tag">Vector DB</span>
-                <span class="tech-tag">Ollama</span>
+            <div class="tags">
+                <span>Go</span>
+                <span>LLMs</span>
+                <span>RAG</span>
+                <span>Vector DB</span>
+                <span>Ollama</span>
             </div>
         </article>
 
         <article class="project-card">
-            <div class="project-header">
+            <svg class="project-art" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+                <rect class="f-blue" width="600" height="400"/><g class="pull pull-y" style="transform-origin: 300px 200px"><path class="s-night" stroke-width="7" d="M300 200C400 200 370 96 440 96M300 200C400 200 370 324 440 324M440 66H600M440 86H600M440 106H600M440 126H600M440 180H600M440 200H600M440 220H600M440 240H600M440 294H600M440 314H600M440 334H600M440 354H600"/><path class="s-white" stroke-width="14" d="M0 200H600"/></g>
+                <circle class="f-night" cx="290" cy="200" r="70"/><circle class="s-white" stroke-width="8" cx="290" cy="200" r="54"/><path class="s-white" stroke-width="5" d="M290 200L344 200M290 200L328 238M290 200L290 254M290 200L252 238M290 200L236 200M290 200L252 162M290 200L290 146M290 200L328 162M290 172Q298 182 310 180Q308 192 318 200Q308 208 310 220Q298 218 290 228Q282 218 270 220Q272 208 262 200Q272 192 270 180Q282 182 290 172"/><text x="86" y="170">Prompt</text><text x="508" y="42">Collections</text>
+            </svg>
+            <div class="project-header ruled">
                 <h2>Typesense MCP Server</h2>
                 <div class="project-links">
                     <a href="https://github.com/sourabh-khot65/typesense-mcp-server" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Typesense MCP Server on GitHub">
@@ -75,11 +117,11 @@ description: "A collection of my technical projects and experiments."
                 </div>
             </div>
             <p class="project-description">Developed an MCP server to connect with Typesense collections and retrieve data seamlessly using natural language prompts from their MCP client like Claude desktop or Cursor.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Go</span>
-                <span class="tech-tag">Typesense</span>
-                <span class="tech-tag">MCP</span>
-                <span class="tech-tag">API</span>
+            <div class="tags">
+                <span>Go</span>
+                <span>Typesense</span>
+                <span>MCP</span>
+                <span>API</span>
             </div>
         </article>
     </div>

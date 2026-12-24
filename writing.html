@@ -4,43 +4,14 @@ title: Writing
 description: "Writes about software engineering, AI, systems design, technology and life."
 ---
 
-<div class="page container">
-    <div class="section-intro">
-        <h1>Writing</h1>
-        <p>Writes about software engineering, AI, systems design, technology and life.</p>
-    </div>
+{% include page-header.html title="Writing" intro="Writes about software engineering, AI, systems design, technology and life." %}
 
-    <div class="posts-list">
-        {% assign posts_by_year = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
-        {% for year in posts_by_year %}
-            <section class="year-section">
-                <h2 class="year-marker">{{ year.name }}</h2>
-                <div class="post-list">
-                    {% for post in year.items %}
-                        <article class="post-item">
-                            <h3 class="post-title">
-                                <a href="{{ post.url | relative_url }}" class="post-link">{{ post.title }}</a>
-                            </h3>
-                            {% if post.description %}
-                                <p class="post-description">
-                                    <a href="{{ post.url | relative_url }}" class="post-link-description">{{ post.description }}</a>
-                                </p>
-                                <p class="continue-reading">
-                                    <a href="{{ post.url | relative_url }}" class="continue-link">Continue Reading »</a>
-                                </p>
-                            {% endif %}
-                            <div class="post-meta">
-                                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d" }}</time>
-                                {% if post.tags.size > 0 %}
-                                    {% for tag in post.tags %}
-                                        <span class="tag">{{ tag }}</span>
-                                    {% endfor %}
-                                {% endif %}
-                            </div>
-                        </article>
-                    {% endfor %}
-                </div>
-            </section>
-        {% endfor %}
-    </div>
+<div class="page container">
+    {% assign posts_by_year = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+    {% for year in posts_by_year %}
+    <section>
+        <h2 class="list-heading">{{ year.name }}</h2>
+        {% for post in year.items %}{% include post-row.html post=post %}{% endfor %}
+    </section>
+    {% endfor %}
 </div>

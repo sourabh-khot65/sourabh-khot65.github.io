@@ -3,7 +3,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  {% assign page_title = site.title %}
+  {% assign page_title = site.title | append: ' | ' | append: site.author.role %}
   {% if page.title and page.title != 'Home' %}
     {% assign page_title = page.title | append: ' | ' | append: site.title %}
   {% endif %}
@@ -44,19 +44,19 @@
   <meta name="twitter:description" content="{{ page_description | strip_newlines | strip }}">
   <meta name="twitter:image" content="{{ page_image }}">
 
-  <!-- Icons: SK monogram, matching the header .brand-mark tile. -->
+  <!-- Icons: the spider emblem, matching the header .brand-mark tile. -->
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}">
   <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicon/favicon-96x96.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/assets/favicon/site.webmanifest' | relative_url }}">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0d24" media="(prefers-color-scheme: dark)">
 
   <!-- Feed -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
-  <!-- Set the theme before first paint so there is no flash of the wrong palette. -->
+  <!-- Runs before first paint, so there is no flash of the wrong palette. -->
   <script>
     (function () {
       try {
@@ -65,6 +65,13 @@
           document.documentElement.setAttribute('data-theme', stored);
         }
       } catch (e) { /* private mode: fall back to prefers-color-scheme */ }
+
+      // Page transitions: a header that is scrolled out of view takes no part.
+      ['pageswap', 'pagereveal'].forEach(function (type) {
+        addEventListener(type, function () {
+          document.documentElement.classList.toggle('is-below', scrollY > 400);
+        });
+      });
     })();
   </script>
 
@@ -101,7 +108,9 @@
     "@graph": [
       {
         "@type": "Person",
+        "@id": {{ site.url | append: '/#person' | jsonify }},
         "name": {{ site.author.name | jsonify }},
+        "description": {{ site.description | strip_newlines | strip | jsonify }},
         "jobTitle": {{ site.author.role | jsonify }},
         "url": {{ site.url | append: '/' | jsonify }},
         "email": {{ site.email | prepend: 'mailto:' | jsonify }},
@@ -112,6 +121,9 @@
           "addressCountry": "IN"
         },
         "worksFor": { "@type": "Organization", "name": {{ site.author.company | jsonify }} },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "KIT's College of Engineering, Kolhapur" },
+        "award": "Impact Award, Nonstop IO Technologies (2026)",
+        "knowsAbout": ["Backend engineering", "Microservices", "REST APIs", "PostgreSQL", "Observability", "LLM integrations", "Model Context Protocol"],
         "sameAs": [
           "https://github.com/{{ site.github_username }}",
           "https://linkedin.com/in/{{ site.linkedin_username }}",
@@ -123,7 +135,7 @@
         "name": {{ site.title | jsonify }},
         "url": {{ site.url | append: '/' | jsonify }},
         "description": {{ site.description | strip_newlines | strip | jsonify }},
-        "author": { "@type": "Person", "name": {{ site.author.name | jsonify }} },
+        "author": { "@id": {{ site.url | append: '/#person' | jsonify }} },
         "inLanguage": "en"
       }
     ]
@@ -135,7 +147,7 @@
        no icon-font CDN to block rendering. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

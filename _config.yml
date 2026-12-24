@@ -21,7 +21,7 @@
 title: Sourabh Khot
 email: sourabhkhot65@gmail.com
 description: >-
-  Sourabh Khot | Software Engineer | Writes about software engineering, technology, and life.
+  Sourabh Khot is a Software Engineer who designs, ships and runs production systems. See work experience, projects and writing on software engineering.
 baseurl: ""
 url: "https://sourabh-khot65.github.io"
 github_username: sourabh-khot65
@@ -72,6 +72,7 @@ exclude:
   - node_modules/
   - vendor/
   - _script/
+  - bin/
   - README.md
   # Leftover `jekyll new` scaffold. Only Jekyll-site/_posts is real content, and
   # Jekyll finds that by recursing on its own. Everything else in there either
