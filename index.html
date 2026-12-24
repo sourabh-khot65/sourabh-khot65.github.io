@@ -11,7 +11,7 @@ ink: red
         <!-- One h1 per page: the second line is a span, not a second heading. -->
         <h1>I'm Sourabh,
             <span class="hero-line-2">a Software Engineer who designs, ships and runs production systems.</span></h1>
-        <a href="{{ '/work' | relative_url }}" class="cta-button">Check out my work! <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a href="{{ '/work/' | relative_url }}" class="cta-button">Check out my work! <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
 </section>
 
@@ -50,7 +50,7 @@ ink: red
         </div>
     </article>
     {% endfor %}
-    <p class="list-end ruled"><a href="{{ '/work' | relative_url }}">Check out my work! →</a></p>
+    <p class="list-end ruled"><a href="{{ '/work/' | relative_url }}">Check out my work! →</a></p>
 </section>
 
 <section class="entry split ruled">
@@ -65,6 +65,6 @@ ink: red
 <section>
     <h2 class="list-heading">Recent writing</h2>
     {% for post in site.posts limit:4 %}{% include post-row.html post=post year=true %}{% endfor %}
-    <p class="list-end ruled"><a href="{{ '/writing' | relative_url }}">View all posts →</a></p>
+    <p class="list-end ruled"><a href="{{ '/writing/' | relative_url }}">View all posts →</a></p>
 </section>
 </div>
