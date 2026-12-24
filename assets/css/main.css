@@ -753,12 +753,37 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .post-content { max-width: var(--measure); }
 
 @media (min-width: 56rem) {
-  .post-content { grid-column: 2; }
+  .post-content { grid-area: 1 / 2; }
+}
+
+/* On this page: built by the script in default.html, in the empty first column. */
+.toc { display: none; }
+
+@media (min-width: 56rem) {
+  .toc {
+    display: block;
+    grid-area: 1 / 1;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    max-width: 18rem;
+    max-height: calc(100vh - var(--header-h) - 4rem);
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .toc p { margin-bottom: 0.75rem; font-weight: 700; }
+  .toc ul { list-style: none; padding: 0; border-left: 1px solid var(--text-muted); }
+  .toc a { display: block; padding: 0.4rem 0.5rem 0.4rem 1rem; border-left: 4px solid transparent; background-image: none; color: var(--text-muted); font-weight: 600; text-decoration: none; }
+  .toc a:hover { color: var(--text); }
+  .toc a[aria-current] { border-color: var(--red); color: var(--text); }
+  .toc :focus-visible { outline-offset: -3px; }
 }
 
 .post-content { line-height: 1.65; }
 .post-content > * + * { margin-top: 1.5rem; }
 .post-content h2 { margin-top: 3.5rem; }
+.post-content > :first-child { margin-top: 0; } /* level with "On this page" */
 .post-content h3 { margin-top: 2.5rem; }
 .post-content h4 { margin-top: 2rem; }
 .post-content ul, .post-content ol { padding-left: 1.5rem; }
@@ -1008,6 +1033,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .lens,
   .project-art,
   .code-copy,
+  .toc,
   .figure,
   .social-links { display: none !important; }
 

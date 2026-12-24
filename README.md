@@ -85,7 +85,7 @@ Things worth knowing before editing:
   `prefers-reduced-motion: no-preference`, and shares `--quick`, `--enter` and
   `--ease`. Page changes use cross-document view transitions, the Work strand uses a
   scroll-driven animation, and small scripts in `default.html` run the theme toggle's
-  circle, the rules and the reading strand. A browser that lacks a feature shows the
+  circle, the rules, the reading strand and a post's "On this page" list. A browser that lacks a feature shows the
   finished page, so never hide content for an animation to reveal.
 - **The spider emblem** is `#i-spider` in the sprite. The favicon set repeats it.
 

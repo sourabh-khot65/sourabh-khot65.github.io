@@ -230,10 +230,37 @@
         bar.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-spider"/></svg>';
         document.body.appendChild(bar);
 
+        // On this page: the post's sections, with a strand on the current one.
+        var heads = article.querySelectorAll('h2[id]');
+        var links = [];
+        if (heads.length > 2) {
+          var toc = document.createElement('nav');
+          toc.className = 'toc';
+          toc.setAttribute('aria-labelledby', 'toc-title');
+          toc.innerHTML = '<p id="toc-title">On this page</p><ul></ul>';
+          heads.forEach(function (head) {
+            var link = document.createElement('a');
+            link.href = '#' + head.id;
+            link.textContent = head.textContent;
+            toc.lastChild.appendChild(document.createElement('li')).appendChild(link);
+            links.push(link);
+          });
+          article.before(toc);
+        }
+
         var update = function () {
           var max = document.documentElement.scrollHeight - window.innerHeight;
           var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
           bar.style.transform = 'translateX(' + (Math.min(100, Math.max(0, pct)) - 100) + '%)';
+
+          var now = -1;
+          heads.forEach(function (head, i) {
+            if (head.getBoundingClientRect().top < window.innerHeight * 0.3) now = i;
+          });
+          links.forEach(function (link, i) {
+            if (i === now) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
         };
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
