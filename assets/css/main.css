@@ -646,6 +646,26 @@ section > .row:last-child { border-bottom: var(--rule); }
   .job > .entry-header { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
 }
 
+/* A few results again, large, where the bullets leave the column empty. The text
+   is in data attributes, so it never runs into the bullet it repeats. */
+.figure { display: none; }
+
+@media (min-width: 75rem) {
+  .figure {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 1.5rem);
+    width: 12rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .figure::before { content: attr(data-figure); display: block; margin-bottom: 0.5rem; color: var(--red); font: 400 3.25rem/0.95 var(--font-display); }
+  .figure::after { content: attr(data-label); }
+}
+
 .skills > div { padding-block: 1rem; }
 .skills > div + div { border-top: 1px solid var(--text-muted); }
 .skills > div:first-child { padding-top: 0; }
@@ -989,6 +1009,7 @@ section > .row:last-child { border-bottom: var(--rule); }
   .lens,
   .project-art,
   .code-copy,
+  .figure,
   .social-links { display: none !important; }
 
   body { padding-top: 0; }

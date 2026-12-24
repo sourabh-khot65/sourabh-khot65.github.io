@@ -1,5 +1,6 @@
 # Roles, newest first. work.html prints them in full and index.html lists them, so edit here only.
-# <strong> marks what a skimming reader should catch.
+# <strong> marks what a skimming reader should catch. A point may also be text + figure + label:
+# wide screens repeat that number in the margin.
 
 - title: "Software Engineer, Backend"
   company: "Nonstop IO Technologies Pvt Ltd"
@@ -7,9 +8,13 @@
   points:
     - "<strong>Designed, shipped, and operated core services on a multi-tenant, 10+ microservice Spring Boot platform</strong> as a lead backend contributor."
     - "Designed and shipped an <strong>asynchronous AI document-generation workflow</strong>: cross-team API contracts, webhook callbacks chosen over polling to avoid wasted API calls, a draft-lifecycle state machine, and API-key service-to-service authentication; maintained the design decision log through delivery."
-    - "Introduced <strong>PostgreSQL read-replica routing</strong>, moving <strong>~90% of database transactions off the primary</strong>, eliminating read/write contention."
+    - text: "Introduced <strong>PostgreSQL read-replica routing</strong>, moving <strong>~90% of database transactions off the primary</strong>, eliminating read/write contention."
+      figure: "~90%"
+      label: "of database transactions off the primary"
     - "Built the <strong>synchronization layer between the new and legacy platforms</strong> to support a phased cutover while maintaining consistency; diagnosed production sync and webhook-auth failures using distributed traces and database evidence."
-    - "Eliminated plaintext secrets from the codebase by migrating <strong>60+ secrets across 10+ services and 4 environments to Azure Key Vault</strong>."
+    - text: "Eliminated plaintext secrets from the codebase by migrating <strong>60+ secrets across 10+ services and 4 environments to Azure Key Vault</strong>."
+      figure: "60+"
+      label: "secrets moved to Azure Key Vault"
     - "Established the <strong>Liquibase migration framework</strong> now carrying 160+ versioned schema changes across every environment, and the JUnit/Mockito testing standard for the platform, reaching <strong>85% coverage</strong>."
     - "Built the team's <strong>Claude Code toolkit</strong>: custom skills encoding repo conventions, code- and security-review agents, and MCP-driven automations for Jira-to-PR feature delivery, scheduled production-log analysis, and Slack triage, with guardrails around commits and database access."
     - "Built internal tooling beyond the core product: a NestJS workflow portal (Google OAuth, RBAC) that streamlined operational processes, and an LLM Slack assistant that made internal documentation searchable in natural language."
@@ -19,7 +24,9 @@
   dates: "Apr 2024 – Apr 2025"
   points:
     - "Delivered features end-to-end across <strong>20+ Go microservices</strong> with PostgreSQL for an applicant-tracking SaaS, from requirements and architecture through implementation, testing, and <strong>OpenTelemetry</strong> instrumentation for cross-service debugging."
-    - "Integrated <strong>Typesense</strong> for candidate search over <strong>1M+ documents at sub-50 ms latency</strong>; built the end-to-end reindexing pipeline (PostgreSQL extraction, preprocessing, normalization, index build) that rebuilds the full index in <strong>under 5 minutes</strong>."
+    - text: "Integrated <strong>Typesense</strong> for candidate search over <strong>1M+ documents at sub-50 ms latency</strong>; built the end-to-end reindexing pipeline (PostgreSQL extraction, preprocessing, normalization, index build) that rebuilds the full index in <strong>under 5 minutes</strong>."
+      figure: "1M+"
+      label: "documents searched in under 50 ms"
     - "Shipped the product's <strong>first LLM feature</strong>: OpenAI-based resume ranking that removed <strong>~60% of low-match applications</strong> from recruiter queues without manual screening."
     - "Built a React admin portal for operational insight and ran weekly user-feedback sessions that fed directly into the roadmap."
 

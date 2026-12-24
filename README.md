@@ -47,7 +47,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 | `_includes/social-links.html` | Social links: icons on home, words in the footer |
 | `assets/css/main.css` | **All** styling. Design tokens at the top |
 | `index.html`, `writing.html`, `work.html`, `projects.html` | The four pages |
-| `_data/roles.yml` | Job titles, dates and bullets. Work prints them, home lists them |
+| `_data/roles.yml` | Job titles, dates and bullets, some with a figure for the margin. Work prints them, home lists them |
 | `Jekyll-site/_posts/` | Blog posts live here |
 
 Things worth knowing before editing:

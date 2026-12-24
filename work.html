@@ -16,7 +16,7 @@ description: "Software Engineer building scalable systems and efficient solution
             <p class="duration">{{ role.dates }}</p>
         </div>
         <ul class="achievements">
-            {% for point in role.points %}<li>{{ point }}</li>
+            {% for point in role.points %}<li>{{ point.text | default: point }}{% if point.figure %}<span class="figure" data-figure="{{ point.figure }}" data-label="{{ point.label }}" aria-hidden="true"></span>{% endif %}</li>
             {% endfor %}
         </ul>
     </article>
