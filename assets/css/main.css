@@ -301,7 +301,8 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .row-label { font-weight: 700; }
 .row-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-content: start; }
 .row-title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.15; }
-.row-title a { color: var(--text); text-decoration: none; }
+.row-title a,
+.project-header h2 a { color: var(--text); text-decoration: none; }
 .row-text { max-width: var(--measure); }
 .row-text a { color: var(--text-muted); text-decoration: none; }
 
