@@ -45,7 +45,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 | `_includes/page-header.html` | The coloured field and big title on every interior page |
 | `_includes/post-row.html` | One post in a list, on home and Writing |
 | `_includes/social-links.html` | Social links: icons on home, words in the footer |
-| `assets/css/main.css` | **All** styling. Design tokens at the top |
+| `assets/css/main.css` | **All** styling. Fonts and design tokens at the top |
+| `assets/fonts/` | The site's own copies of the fonts, Latin letters only, and their licence |
 | `index.html`, `writing.html`, `work.html`, `projects.html` | The four pages |
 | `_data/roles.yml` | Job titles, dates and bullets, some with a figure for the margin. Work prints them, home lists them |
 | `Jekyll-site/_posts/` | Blog posts live here |
