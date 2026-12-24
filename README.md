@@ -76,7 +76,7 @@ Things worth knowing before editing:
 - **The web is one file,** `assets/images/web.svg`, used as a CSS mask by `.web`
   so it takes the section's ink. Its anchor is the centre of the drawing; place it
   with `--x`, `--y` and `--w`. Project pictures are inline SVG in `projects.html`,
-  made of strands, nodes and the mask lens only. All artwork is original: don't add
+  simple diagrams of what each project does, made of strands and nodes only. All artwork is original: don't add
   Marvel logos, lettering or official art.
 - **One hover everywhere:** a strand extends along the bottom of a link or the top
   rule of a row or card. On links it is a `background-image` on `a` and `button`, so

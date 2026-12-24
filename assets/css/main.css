@@ -695,6 +695,10 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .project-art { width: 100%; }
 .pull { transform-box: view-box; }
 
+/* Labels keep to 12px or more on the narrowest phone, and shrink on wider cards. */
+.project-art text { font: 700 28px var(--font-sans); fill: var(--ink-white); text-anchor: middle; paint-order: stroke; stroke-width: 14px; stroke-linejoin: round; } /* a stroke in the field ink clears the web behind a label */
+@container (min-width: 26rem) { .project-art text { font-size: 22px; } }
+
 .project-header {
   display: flex;
   align-items: flex-start;
