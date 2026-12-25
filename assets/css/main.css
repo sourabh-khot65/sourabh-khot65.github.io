@@ -559,8 +559,32 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .hero { --w: max(72rem, min(155svh, 96rem)); --x: 34%; --y: 26%; }
 }
 
+/* Light on the suit. The field glows around the hub of the web and falls into
+   shade at the corner where the title lies, so the words read clear of the web's
+   lines in either theme. The glow is under the web; the shade is over it and
+   under the lens and the words. */
+.hero > .web { z-index: -2; }
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero::before {
+  z-index: -3;
+  background: radial-gradient(circle at var(--x) var(--y), color-mix(in srgb, #ff3d63 48%, transparent), transparent min(46rem, 85vw));
+}
+
+.hero::after {
+  z-index: -2;
+  background: linear-gradient(to top right, color-mix(in srgb, var(--ink-night) 86%, transparent) 6%, transparent 66%);
+}
+
 /* "Sourabh," is 5.4em wide, so the name fills a phone and is capped on a desk. */
-.hero h1 { font-size: min((100vw - 2 * var(--gutter)) / 5.5, 11rem, 21svh); line-height: 0.95; }
+.hero h1 { font-size: min((100vw - 2 * var(--gutter)) / 5.5, 11rem, 21svh); line-height: 0.95; text-shadow: 0.035em 0.035em 0 var(--ink-night); }
 
 .hero-line-2 {
   display: block;
@@ -568,6 +592,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   font-size: var(--step-2);
   line-height: 1.2;
   max-width: 25ch;
+  text-shadow: 0.07em 0.07em 0 var(--ink-night); /* its own size: the name's shadow would bury it */
 }
 
 .cta-button {
@@ -1083,7 +1108,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 
   body { padding-top: 0; }
   .field { overflow: visible; }
-  *, *::before, *::after { color: #000 !important; border-color: #000 !important; background: none !important; animation: none !important; }
+  *, *::before, *::after { color: #000 !important; border-color: #000 !important; background: none !important; text-shadow: none !important; animation: none !important; }
   .ruled { border-top: 2px solid; } /* backgrounds do not print */
   .hero, .page-header { min-height: 0; padding-block: 0; border: 0; }
   .hero h1, .page-header h1 { font-size: 2.25rem; }
