@@ -8,7 +8,7 @@
     {% assign page_title = page.title | append: ' | ' | append: site.title %}
   {% endif %}
   {% assign page_description = page.description | default: site.description %}
-  {% assign page_image = page.image | default: '/assets/images/og_preview_img.png' | absolute_url %}
+  {% assign page_image = page.image | default: '/assets/images/og_preview_img.png?v=2' | absolute_url %}
   {% assign page_canonical = page.url | replace: 'index.html', '' | absolute_url %}
 
   <!-- Basic -->
