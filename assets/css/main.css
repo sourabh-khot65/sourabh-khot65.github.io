@@ -913,6 +913,39 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .highlight :is(.gh, .gu, .gs) { font-weight: 600; }
 .highlight .ge { font-style: italic; }
 
+/* A spider on its thread under the header, at the edge of every page but a post
+   (posts have the strand below). It lowers itself as the page scrolls. The
+   outline in the paper's colour keeps it in sight on any field. */
+.dangle {
+  --travel: 32svh;
+  position: fixed;
+  top: var(--header-h);
+  right: clamp(0.2rem, 1vw, 1rem);
+  z-index: 99; /* under the header, which hides the thread not yet let out */
+  width: clamp(1.125rem, 1.6vw, 1.5rem);
+  height: calc(var(--travel) + 2.75rem);
+  transform: translateY(calc(-1 * var(--travel)));
+  pointer-events: none;
+}
+
+.dangle::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 1px) 1rem;
+  background: var(--line);
+  outline: 1px solid var(--paper);
+}
+
+.dangle svg {
+  position: absolute;
+  inset: auto 0 0;
+  fill: var(--line);
+  stroke: var(--paper);
+  stroke-width: 6;
+  paint-order: stroke;
+  transform: rotate(180deg); /* head down, the thread at its tail */
+}
+
 /* Reading progress: a strand pulled across by the spider at its tip. */
 .read-progress {
   position: fixed;
@@ -1060,6 +1093,17 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .hero:has(.cta-button:is(:hover, :focus-visible)) .lens g { transform: rotate(-35deg) scaleY(0.86) rotate(35deg); }
   @keyframes squint { from { transform: rotate(-35deg) scaleY(0.2) rotate(35deg); } }
 
+  /* Its white glances at the pointer, inside the rim (the script sets --lx / --ly). */
+  .lens .f-white {
+    translate: calc(var(--lx, 0) * 16px) calc(var(--ly, 0) * 16px);
+    transition: translate 0.3s var(--ease);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .dangle { animation: lower linear both; animation-timeline: scroll(root); }
+    @keyframes lower { to { transform: none; } }
+  }
+
   /* Rules shoot out from edge A. The script adds .is-off until they are in view. */
   .ruled::before { transition: transform var(--enter) var(--ease); }
   .ruled.is-off::before { transform: scaleX(0); }
@@ -1100,6 +1144,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .suit,
   .web,
   .lens,
+  .dangle,
   .project-art,
   .code-copy,
   .toc,

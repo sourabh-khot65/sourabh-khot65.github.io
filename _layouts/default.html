@@ -79,6 +79,10 @@
     </div>
   </header>
 
+  {% unless page.layout == 'post' %}
+  <div class="dangle" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#i-spider"/></svg></div>
+  {% endunless %}
+
   <main class="site-main" id="main">
     {{ content }}
   </main>
@@ -158,6 +162,21 @@
         document.querySelectorAll('.ruled').forEach(function (el) {
           el.classList.add('is-off');
           seen.observe(el);
+        });
+      }
+
+      // The lens glances at the pointer: --lx / --ly run from -1 to 1 across the hero.
+      var hero = document.querySelector('.hero');
+      var lens = hero && hero.querySelector('.lens');
+      if (lens && !calm.matches && window.matchMedia('(pointer: fine)').matches) {
+        hero.addEventListener('pointermove', function (e) {
+          var box = hero.getBoundingClientRect();
+          lens.style.setProperty('--lx', ((e.clientX - box.left) / box.width * 2 - 1).toFixed(2));
+          lens.style.setProperty('--ly', ((e.clientY - box.top) / box.height * 2 - 1).toFixed(2));
+        });
+        hero.addEventListener('pointerleave', function () {
+          lens.style.removeProperty('--lx');
+          lens.style.removeProperty('--ly');
         });
       }
 
