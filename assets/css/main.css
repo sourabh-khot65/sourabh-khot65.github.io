@@ -269,6 +269,7 @@ hr { border: 0; border-top: var(--rule); margin: 3rem 0; }
   mask: url('../images/web.svg') center / 100% no-repeat;
 }
 
+@property --blink { syntax: '<number>'; inherits: false; initial-value: 1; } /* lets the lens blink ease, not snap */
 .f-night { fill: var(--ink-night); }
 .f-red   { fill: var(--ink-red); }
 .f-blue  { fill: var(--ink-blue); }
@@ -1082,16 +1083,19 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .is-switching::view-transition-old(root),
   .is-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-  /* The lens opens once, and narrows while the button has your attention. */
+  /* The lens opens once, narrows while the button has your attention, and blinks
+     every few seconds. --blink is its own property so the blink multiplies the
+     narrowing and never replaces it. */
   .lens g {
     transform-box: view-box;
     transform-origin: 1350px 900px;
-    transform: rotate(-35deg) scaleY(1) rotate(35deg);
+    transform: rotate(-35deg) scaleY(calc(var(--open, 1) * var(--blink, 1))) rotate(35deg);
     transition: transform var(--quick) var(--ease);
-    animation: squint 0.7s var(--ease) backwards;
+    animation: squint 0.7s var(--ease) backwards, blink 6s 2.5s infinite;
   }
-  .hero:has(.cta-button:is(:hover, :focus-visible)) .lens g { transform: rotate(-35deg) scaleY(0.86) rotate(35deg); }
+  .hero:has(.cta-button:is(:hover, :focus-visible)) .lens g { --open: 0.86; }
   @keyframes squint { from { transform: rotate(-35deg) scaleY(0.2) rotate(35deg); } }
+  @keyframes blink { 0%, 93%, 100% { --blink: 1; } 96.5% { --blink: 0.08; } }
 
   /* Its white glances at the pointer, inside the rim (the script sets --lx / --ly). */
   .lens .f-white {
