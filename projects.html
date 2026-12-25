@@ -2,7 +2,7 @@
 layout: default
 ink: night
 title: Projects
-description: "Projects by Sourabh Khot: InTandem, roamr, the One Billion Row Challenge, AI-powered job recommendation and a Typesense MCP server."
+description: "Projects by Sourabh Khot: InTandem, netglobe, roamr, the One Billion Row Challenge, AI-powered job recommendation and a Typesense MCP server."
 ---
 
 {% include page-header.html title="Projects" intro="A collection of my technical projects and experiments." %}
@@ -21,6 +21,9 @@ description: "Projects by Sourabh Khot: InTandem, roamr, the One Billion Row Cha
             <div class="project-header ruled">
                 <h2><a href="https://github.com/sourabh-khot65/tandem" target="_blank" rel="noopener noreferrer">InTandem</a></h2>
                 <div class="project-links">
+                    <a href="https://www.npmjs.com/package/intandem" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View InTandem on npm" title="View InTandem on npm">
+                        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    </a>
                     <a href="https://github.com/sourabh-khot65/tandem" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View InTandem on GitHub" title="View InTandem on GitHub">
                         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                     </a>
@@ -32,6 +35,35 @@ description: "Projects by Sourabh Khot: InTandem, roamr, the One Billion Row Cha
                 <span>WebSocket</span>
                 <span>MCP</span>
                 <span>Multi-agent</span>
+            </div>
+        </article>
+
+        <article class="project-card is-lead">
+            <svg class="project-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect class="f-night" width="600" height="400"/><circle class="f-blue" cx="300" cy="200" r="150"/>
+                <g class="pull" style="transform-origin: 300px 200px"><path class="s-night" stroke-width="5" d="M150 200H450M170 125H430M170 275H430M300 50A50 150 0 0 0 300 350A50 150 0 0 0 300 50M300 50A105 150 0 0 0 300 350A105 150 0 0 0 300 50"/></g>
+                <path class="s-white" stroke-width="8" d="M340 240Q230 90 205 140M340 240Q470 60 560 70"/><path class="s-red" stroke-width="8" d="M340 240Q410 130 290 100M340 240Q250 330 60 330"/>
+                <g class="f-red" stroke="#f8faff" stroke-width="5"><circle cx="205" cy="140" r="12"/><circle cx="290" cy="100" r="12"/><circle cx="560" cy="70" r="12"/><circle cx="60" cy="330" r="12"/></g><circle class="f-white" cx="340" cy="240" r="18" stroke="#14122b" stroke-width="6"/>
+                <text style="stroke: var(--ink-blue)" x="340" y="296">You</text><text style="stroke: var(--ink-night)" x="500" y="122">Far end</text>
+            </svg>
+            <div class="project-header ruled">
+                <h2><a href="https://github.com/sourabh-khot65/netglobe" target="_blank" rel="noopener noreferrer">netglobe</a></h2>
+                <div class="project-links">
+                    <a href="https://www.npmjs.com/package/netglobe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View netglobe on npm" title="View netglobe on npm">
+                        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    </a>
+                    <a href="https://github.com/sourabh-khot65/netglobe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View netglobe on GitHub" title="View netglobe on GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                    </a>
+                </div>
+            </div>
+            <p class="project-description">A <code>top</code> for where your sockets go: a local dashboard (Node.js, on npm) that reads the machine's open connections once a second, places the far end of each by city and network, and draws them live on a globe. No root and no packet capture.</p>
+            <div class="tags">
+                <span>Node.js</span>
+                <span>Networking</span>
+                <span>GeoIP</span>
+                <span>SSE</span>
+                <span>CLI</span>
             </div>
         </article>
 
