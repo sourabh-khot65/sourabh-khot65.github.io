@@ -944,6 +944,8 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   stroke: var(--paper);
   stroke-width: 6;
   paint-order: stroke;
+  overflow: visible; /* its hit area is wider than the picture */
+  cursor: pointer;
   transform: rotate(180deg); /* head down, the thread at its tail */
 }
 
@@ -1037,6 +1039,10 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 .error-page h1 { font-size: var(--step-2); margin-top: 1.5rem; }
 .error-page p { margin-top: 0.5rem; font-weight: 600; }
 
+/* Easter egg: the web line drawn when someone clicks the spider or types "web" (script in default.html).
+   In the line ink with a paper edge, like the spider's thread, so it shows on every field. */
+.thwip { position: fixed; inset: 0; z-index: 200; width: 100%; height: 100%; pointer-events: none; fill: var(--line); stroke: var(--line); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper)); }
+
 /* --------------------------------------------------------------------------
    12. Motion & print
    -------------------------------------------------------------------------- */
@@ -1102,6 +1108,16 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
     translate: calc(var(--lx, 0) * 16px) calc(var(--ly, 0) * 16px);
     transition: translate 0.3s var(--ease);
   }
+
+  .dangle svg { transition: scale var(--quick) var(--ease); }
+  .dangle svg:hover { scale: 1.3; }
+
+  /* The thwip line shoots out, its end sticks, and the whole thing lets go. */
+  .thwip { animation: gone 0.3s 1.1s forwards; }
+  .thwip line { stroke-dasharray: 1; animation: shoot 0.18s ease-out backwards; }
+  .thwip g g { animation: fill 0.2s 0.16s var(--ease) backwards; }
+  @keyframes shoot { from { stroke-dashoffset: 1; } }
+  @keyframes gone { to { opacity: 0; } }
 
   @supports (animation-timeline: scroll()) {
     .dangle { animation: lower linear both; animation-timeline: scroll(root); }
