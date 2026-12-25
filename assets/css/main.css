@@ -24,6 +24,16 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Only the seven capitals of the first name, for the opening card. */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/anton-name.woff2) format('woff2');
+  unicode-range: U+41-42, U+48, U+4F, U+52-53, U+55;
+}
+
 @font-face {
   font-family: 'Sofia Sans';
   font-style: normal;
@@ -607,6 +617,66 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   text-decoration: none;
 }
 
+/* The opening. Once a session the home page starts as a film studio's card: comic
+   pages flick past behind and inside the name, which turns from a tilt to lie
+   flat and settles to white; then the card closes into the header's emblem.
+   head.html adds .has-opening, and never under reduced motion or without scripts,
+   so these moves need no media query of their own. */
+.opening { display: none; }
+
+.has-opening .opening {
+  --home: max(2.75rem, (100vw - var(--container)) / 2 + 2.75rem) 2rem; /* the emblem tile */
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink-red);
+  perspective: 44rem;
+  animation: close 0.55s var(--ease) 2.2s both;
+}
+
+.opening-pages {
+  position: absolute;
+  inset: 0;
+  background: url('../images/pages.svg') 0 0 / 46rem;
+  animation: flick 1.5s steps(15) both, fade 1.5s ease-in both;
+}
+
+.opening-tilt {
+  display: grid;
+  transform-style: preserve-3d;
+  animation: flatten 1.7s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+/* Ten sheets of the name, one behind the other, give the letters their depth. */
+.opening-tilt i {
+  grid-area: 1 / 1;
+  padding: 0.06em 0.16em 0;
+  border: 0.03em solid;
+  color: var(--ink-night);
+  font: normal 400 clamp(3.5rem, 19vw, 15rem) / 1 'Anton', Impact, Haettenschweiler, 'Arial Narrow', sans-serif;
+  transform: translateZ(calc(var(--i) * -0.014em));
+  animation: fade 1.7s ease-in both;
+}
+
+.opening-tilt i::before { content: var(--name); }
+
+.opening-tilt i:first-child {
+  background: url('../images/pages.svg') 0 0 / 3.4em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--ink-white);
+  animation: flick 1.7s steps(17) both, settle 1.7s both;
+}
+
+@keyframes flick { to { background-position: 255rem 465rem; } }
+@keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes flatten { from { transform: rotate3d(1, -1, 0, 42deg) scale(2.2); } }
+@keyframes settle { 0%, 72% { color: transparent; border-color: var(--ink-night); } }
+@keyframes close { from { clip-path: circle(150vmax at var(--home)); } to { clip-path: circle(0 at var(--home)); } }
+
 /* On the suit the lens is rimmed in the web's ink. */
 .lens-rim { fill: var(--web); }
 
@@ -1142,6 +1212,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   .list-end,
   .cta-button,
   .suit,
+  .opening,
   .web,
   .lens,
   .dangle,

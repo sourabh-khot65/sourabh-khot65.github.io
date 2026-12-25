@@ -4,6 +4,13 @@ title: Home
 ink: red
 ---
 
+{% comment %} The opening card (.opening in main.css). head.html decides whether it plays. {% endcomment %}
+{% assign name = site.title | split: ' ' %}
+<div class="opening" aria-hidden="true" style="--name: '{{ name | first | upcase }}'">
+    <div class="opening-pages"></div>
+    <div class="opening-tilt">{% for i in (0..9) %}<i style="--i: {{ i }}"></i>{% endfor %}</div>
+</div>
+
 <section class="field hero">
     <div class="web" aria-hidden="true"></div>
     <svg class="lens" viewBox="0 0 2000 2000" aria-hidden="true" focusable="false"><g><path class="lens-rim" d="M1062 1040C1130 890 1330 730 1640 640C1700 800 1660 1010 1560 1110C1420 1230 1200 1190 1062 1040z"/><path class="f-white" d="M1112 1036C1180 920 1350 790 1604 700C1640 830 1610 980 1530 1064C1420 1160 1240 1140 1112 1036z"/></g></svg>

@@ -180,6 +180,15 @@
         });
       }
 
+      // The opening card leaves when it has closed, or at once on a key or a click.
+      var opening = document.querySelector('.opening');
+      if (opening && root.classList.contains('has-opening')) {
+        var leave = function () { root.classList.remove('has-opening'); };
+        opening.addEventListener('animationend', function (e) { if (e.target === opening) leave(); });
+        addEventListener('pointerdown', leave, { once: true });
+        addEventListener('keydown', leave, { once: true });
+      }
+
       // Mobile navigation. Which icon shows is driven off aria-expanded in CSS,
       // so there is no markup to swap here.
       var navToggle = document.getElementById('nav-toggle');

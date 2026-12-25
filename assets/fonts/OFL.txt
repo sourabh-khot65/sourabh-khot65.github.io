@@ -1,3 +1,4 @@
+anton-name.woff2: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 dela-gothic-one.woff2: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
 jetbrains-mono.woff2: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 sofia-sans.woff2, sofia-sans-italic.woff2: Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)

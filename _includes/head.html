@@ -65,7 +65,15 @@
           document.documentElement.setAttribute('data-theme', stored);
         }
       } catch (e) { /* private mode: fall back to prefers-color-scheme */ }
-
+{% if page.url == '/' %}
+      // The opening card plays once a session, and not for those who asked for less motion.
+      try {
+        if (!sessionStorage.getItem('opening') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('opening', '1');
+          document.documentElement.classList.add('has-opening');
+        }
+      } catch (e) { /* no storage: no card */ }
+{% endif %}
       // Page transitions: a header that is scrolled out of view takes no part.
       ['pageswap', 'pagereveal'].forEach(function (type) {
         addEventListener(type, function () {
@@ -147,6 +155,7 @@
        main.css. Icons are inline SVG (see the sprite in default.html). -->
   <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/dela-gothic-one.woff2' | relative_url }}" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/sofia-sans.woff2' | relative_url }}" crossorigin>
+  {% if page.url == '/' %}<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/anton-name.woff2' | relative_url }}" crossorigin>{% endif %}
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
