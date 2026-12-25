@@ -80,7 +80,7 @@
   </header>
 
   {% unless page.layout == 'post' %}
-  <div class="dangle" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#i-spider"/></svg></div>
+  <div class="dangle" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect x="-32" y="-32" width="128" height="128" fill="none" stroke="none" pointer-events="all"/><use href="#i-spider"/></svg></div>
   {% endunless %}
 
   <main class="site-main" id="main">
@@ -179,6 +179,33 @@
           lens.style.removeProperty('--ly');
         });
       }
+
+      // Easter egg: the spider shoots a web line. Click it, or type "web" to aim at the pointer.
+      var spider = document.querySelector('.dangle svg');
+      var shoot = function (to) {
+        var box = spider && spider.getBoundingClientRect();
+        var from = box ? [box.left + box.width / 2, box.top + box.height / 2] : [window.innerWidth, 0]; // posts have no spider
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'thwip');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = '<line pathLength="1" x1="' + from[0] + '" y1="' + from[1] + '" x2="' + to[0] + '" y2="' + to[1] + '"/>' +
+          '<g transform="translate(' + to[0] + ' ' + to[1] + ')"><g><path d="M-22 0H22M0-22V22M-16-16L16 16M-16 16L16-16"/><circle r="8"/></g></g>';
+        document.body.appendChild(svg);
+        setTimeout(function () { svg.remove(); }, 1500);
+      };
+      if (spider) spider.addEventListener('click', function () {
+        shoot([window.innerWidth * (0.15 + Math.random() * 0.55), window.innerHeight * (0.3 + Math.random() * 0.55)]);
+      });
+      var typed = '', aim = null;
+      document.addEventListener('pointermove', function (e) { aim = [e.clientX, e.clientY]; }, { passive: true });
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+        typed = (typed + e.key.toLowerCase()).slice(-3);
+        if (typed !== 'web') return;
+        typed = '';
+        shoot(aim || [window.innerWidth / 2, window.innerHeight / 2]);
+      });
+      console.log('Click the spider, or type "web".');
 
       // Mobile navigation. Which icon shows is driven off aria-expanded in CSS,
       // so there is no markup to swap here.
