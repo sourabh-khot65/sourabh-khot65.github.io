@@ -6,7 +6,7 @@
     <div class="suit" aria-hidden="true"><div class="web"></div></div>
     <div class="container field-copy">
         {{ include.back }}
-        <h1>{{ include.title }}</h1>
+        <h1>{% include rise.html text=include.title %}</h1>
         {% if include.intro %}<p>{{ include.intro }}</p>{% endif %}
         {{ include.meta }}
     </div>
