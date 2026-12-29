@@ -8,8 +8,8 @@ ink: red
 
 <section class="field error-page">
   <div class="container field-copy">
-    <div class="error-code" aria-hidden="true">4<span class="zero">0</span>4</div>
-    <h1>Page not found</h1>
+    <div class="error-code" aria-hidden="true"><span class="word"><span class="word-text">4</span><span class="letter" data-l="4"></span></span><span class="zero">0</span><span class="word"><span class="word-text">4</span><span class="letter" data-l="4" style="--i:4"></span></span></div>
+    <h1>{% include rise.html text=page.title %}</h1>
     <p>The requested page could not be found.</p>
     <a href="{{ '/' | relative_url }}" class="cta-button">Return to homepage <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   </div>

@@ -1,0 +1,23 @@
+{%- comment -%}
+  A title that can rise (section 12 of main.css). Each word is one box holding
+  the word itself, as plain text, and an empty span for each of its letters, or
+  one for the whole word past 24 characters. Those spans draw their letter from
+  data-l and fly in; the plain word takes over once they land. data-pre is what
+  comes before the letter in its word, drawn unseen, so that the letter sits
+  exactly where it will. Readers and crawlers get the plain words only.
+{%- endcomment -%}
+{%- assign words = include.text | split: ' ' -%}
+{%- assign units = include.text.size -%}
+{%- if units > 24 -%}{%- assign units = words.size -%}{%- endif -%}
+{%- assign i = 0 -%}
+{%- for word in words -%}
+<span class="word" style="--n:{{ units }}"><span class="word-text">{{ word | escape }}</span>
+{%- if include.text.size > 24 -%}
+<span class="letter" aria-hidden="true" data-l="{{ word | escape }}" style="--i:{{ forloop.index0 }}"></span>
+{%- else -%}
+{%- assign pre = '' -%}
+{%- assign letters = word | split: '' -%}
+{%- for letter in letters -%}<span class="letter" aria-hidden="true" data-pre="{{ pre | escape }}" data-l="{{ letter | escape }}" style="--i:{{ i }}"></span>{%- assign pre = pre | append: letter -%}{%- assign i = i | plus: 1 -%}{%- endfor -%}
+{%- endif -%}
+</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}
+{%- endfor -%}

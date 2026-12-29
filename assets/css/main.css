@@ -10,6 +10,10 @@
    Two edges align everything: A is the container's left, B the start of the
    second column. Headings, dates and labels sit on A, body text on B. Below
    56rem there is one edge.
+
+   Four moves, and no others: text rises from behind a clip, lines shoot out
+   from edge A, webs sway and answer the scroll, and what you click presses in
+   (section 12).
    ========================================================================== */
 
 /* Fonts: the Latin part of the Google Fonts files. Letters outside unicode-range
@@ -96,10 +100,15 @@
   --rule:      4px solid var(--line);
   --split:     calc((100% - 2 * var(--gutter)) / 3) minmax(0, 1fr); /* edges A and B */
 
-  /* Motion: feedback, entrances, one easing */
+  /* Motion: feedback, entrances, the gap between things that enter in turn, a
+     web's sway. One easing; --swing is for the sway alone, which has to turn
+     round at each end. */
   --quick: 0.2s;
   --enter: 0.6s;
+  --step:  60ms;
+  --ambient: 7s;
   --ease:  cubic-bezier(0.25, 0.6, 0.3, 1);
+  --swing: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 /* light-dark() picks a side from color-scheme: the OS preference, or the stored
@@ -192,7 +201,8 @@ button {
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0 4px;
-  transition: background-size var(--quick) var(--ease);
+  transition: var(--quick) var(--ease);
+  transition-property: background-size, scale; /* scale: the press, section 12 */
 }
 
 a:hover,
@@ -519,10 +529,10 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
     padding: 0.5rem;
     background: var(--paper);
     border-bottom: var(--rule);
-    display: none;
+    visibility: hidden; /* out of reach of keys and screen readers, and still able to open with a move */
   }
 
-  .site-nav.is-open { display: flex; }
+  .site-nav.is-open { visibility: visible; }
   .nav-link { padding: 1rem 0.75rem; }
 }
 
@@ -538,7 +548,7 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
 @media (scripting: none) { .theme-toggle { display: none; } }
 @media (max-width: 33.75rem) and (scripting: none) {
   .nav-toggle { display: none; }
-  .site-nav { display: flex; flex-direction: row; }
+  .site-nav { visibility: visible; flex-direction: row; }
   body { padding-top: calc(var(--header-h) + 4rem); }
 }
 
@@ -550,7 +560,8 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
   display: flex;
   align-items: flex-end;
   min-height: clamp(34rem, calc(100svh - var(--header-h)), 60rem);
-  padding-block: 3rem clamp(2rem, 4.5vw, 4rem);
+  --foot: clamp(2rem, 4.5vw, 4rem); /* the copy drifts this far, and no further, as the hero leaves */
+  padding-block: 3rem var(--foot);
   --w: max(165vw, min(190svh, 115rem)); /* wide enough that the web's rim never shows */
   --x: 62%;
   --y: 34%;
@@ -1047,9 +1058,18 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
    12. Motion & print
    -------------------------------------------------------------------------- */
 
-/* Every move is something the suit or the web does. Browsers that lack a
-   feature skip the move and show the finished state. */
-@media (prefers-reduced-motion: no-preference) {
+/* Every move is something the suit or the web does, and there are four:
+     Rise   text comes up from behind a clip: titles by the letter, blocks whole.
+     Shoot  rules, strands and underlines run out from edge A.
+     Web    webs alone never stop: they sway about the hub and answer the scroll.
+     Press  what you click gives a little.
+   Feedback takes --quick, an entrance --enter, and things that enter in turn are
+   --step apart. Browsers that lack a feature skip the move and show the finished
+   state; so does paper, which is why all of this is for screens. */
+.letter { display: none; } /* a title's letters are there only to move */
+@property --press { syntax: '<number>'; inherits: false; initial-value: 1; } /* how far the name's shadow is pressed in */
+
+@media screen and (prefers-reduced-motion: no-preference) {
   /* Page change: the new suit spreads from the web's anchor over the old one, the
      copy swaps and the active nav block slides. The theme toggle turns the names
      off, so that the whole page is one picture; .is-below (head.html) does the
@@ -1097,13 +1117,14 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
     transform-origin: 1350px 900px;
     transform: rotate(-35deg) scaleY(calc(var(--open, 1) * var(--blink, 1))) rotate(35deg);
     transition: transform var(--quick) var(--ease);
-    animation: squint 0.7s var(--ease) backwards, blink 6s 2.5s infinite;
+    animation: squint 0.7s var(--ease) calc(var(--at) + 0.2s) backwards, blink 6s 2.5s infinite; /* the squint lands last */
   }
   .hero:has(.cta-button:is(:hover, :focus-visible)) .lens g { --open: 0.86; }
   @keyframes squint { from { transform: rotate(-35deg) scaleY(0.2) rotate(35deg); } }
   @keyframes blink { 0%, 93%, 100% { --blink: 1; } 96.5% { --blink: 0.08; } }
 
-  /* Its white glances at the pointer, inside the rim (the script sets --lx / --ly). */
+  /* Its white glances at the pointer, inside the rim (the script sets --lx / --ly
+     on the hero). */
   .lens .f-white {
     translate: calc(var(--lx, 0) * 16px) calc(var(--ly, 0) * 16px);
     transition: translate 0.3s var(--ease);
@@ -1124,9 +1145,130 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
     @keyframes lower { to { transform: none; } }
   }
 
-  /* Rules shoot out from edge A. The script adds .is-off until they are in view. */
-  .ruled::before { transition: transform var(--enter) var(--ease); }
-  .ruled.is-off::before { transform: scaleX(0); }
+  /* Rise. A page opens with its title (rise.html). The word itself is hidden
+     while a copy of each letter comes up from under the line, then takes over:
+     at rest the title is plain text, set as it always was. The clip moves
+     against the letter, so its edge stays put. --n is how many letters there
+     are: the gap shrinks so that a long title takes no longer than a short one.
+     The rest of the copy follows as blocks. --at holds everything back until
+     the suit has spread. */
+  :is(.hero, .page-header, .error-page) { --at: 0.1s; }
+  .is-arriving :is(.hero, .page-header, .error-page) { --at: 0.3s; }
+
+  .word { display: inline-block; position: relative; white-space: nowrap; }
+  .word-text { --held: 0; animation: hold calc(var(--at) + var(--enter)) backwards; }
+  .letter {
+    --held: 1;
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: land calc(var(--enter) - 0.25s) var(--ease) calc(var(--at) + var(--i, 0) * min(25ms, 0.25s / var(--n, 8))) backwards, hold calc(var(--at) + var(--enter)) backwards;
+  }
+  .letter::before { content: attr(data-pre); opacity: 0; }
+  .letter::after { content: attr(data-l); }
+  .error-code { --from: -130%; --cut: inset(calc(130% - 0.1em) -0.5em -0.15em); } /* the 4s drop in from above */
+  @keyframes hold { from, to { opacity: var(--held); } }
+  @keyframes land {
+    from { translate: 0 var(--from, 130%); clip-path: var(--cut, inset(-0.1em -0.5em calc(130% - 0.15em))); }
+    to { clip-path: inset(-0.1em -0.5em -0.15em); }
+  }
+
+  /* Blocks rise whole: the copy under a title, and whatever the script marks
+     .rises once its block scrolls into view. --i is its turn. */
+  .field-copy > :not(h1, .error-code),
+  .hero-line-2,
+  .rises { animation: rise var(--enter) var(--ease) calc(var(--at, 0s) + var(--i, 0) * var(--step)) backwards; }
+  @keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+
+  :is(.field-copy, .site-nav) > :nth-child(2), .hero-line-2 { --i: 1; }
+  :is(.field-copy, .site-nav) > :nth-child(3), .hero .cta-button { --i: 2; }
+  :is(.field-copy, .site-nav) > :nth-child(4) { --i: 3; }
+
+  /* Once the name has landed, its shadow presses in. */
+  .hero h1 {
+    text-shadow: calc(0.035em * var(--press)) calc(0.035em * var(--press)) 0 var(--ink-night);
+    animation: shadow var(--quick) var(--ease) calc(var(--at) + var(--enter)) backwards;
+  }
+  @keyframes shadow { from { --press: 0; } }
+
+  /* Shoot, then rise. The script puts .is-off on each block until it is in view:
+     its rule shoots out from edge A and what is under it rises. A project card
+     rises whole, and its picture opens from edge A. */
+  .ruled::before { transition: transform var(--enter) var(--ease) calc(var(--i, 0) * var(--step)); }
+  .is-off.ruled::before,
+  .is-off .ruled::before { transform: scaleX(0); }
+
+  .is-off.rises,
+  .is-off .rises { opacity: 0; animation: none; }
+
+  .project-art { clip-path: inset(0); transition: clip-path var(--enter) var(--ease) calc(var(--i, 0) * var(--step)); }
+  .is-off .project-art { clip-path: inset(0 100% 0 0); }
+
+  /* A margin figure counts up (script in default.html). Its digits are all one
+     width while it does, so that what follows them holds still. */
+  .is-counting::before { font-variant-numeric: tabular-nums; }
+
+  /* Web. Each one sways about its hub, out of step with the others. */
+  .web,
+  .zero::before {
+    --sway: sway var(--ambient) var(--swing) var(--phase, 0s) infinite alternate;
+    animation: var(--sway);
+  }
+  .page-header, .zero { --phase: -3s; }
+  .band, .award { --phase: -8s; }
+  .site-footer { --phase: -12s; }
+  @keyframes sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+
+  /* The hero's web leans away from the pointer. */
+  .hero > .web {
+    translate: calc(var(--lx, 0) * -10px) calc(var(--ly, 0) * -10px);
+    transition: translate var(--enter) var(--ease);
+  }
+
+  /* Press. Arrows lean the way they point; blocks give under the finger. */
+  .arrow { display: inline-block; }
+  .arrow, :is(.cta-button, .back-link) .icon { transition: translate var(--quick) var(--ease); }
+  :is(.cta-button, .back-link, .list-end a):is(:hover, :focus-visible) :is(.arrow, .icon) { translate: var(--nudge, 4px); }
+  .back-link { --nudge: -4px; }
+
+  :is(.cta-button, .social-links a, .project-link, .icon-btn, .nav-link, .code-copy):active { scale: 0.96; }
+  .code-copy.is-copied { animation: give var(--quick) var(--ease); } /* "Copied" lands as the press lets go */
+  @keyframes give { from { scale: 0.96; } }
+
+  /* The toggle turns: one mark winds out as the other winds in. */
+  @supports (color: light-dark(#000, #fff)) {
+    :root[data-theme='dark'] { --dark: 1; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --dark: 1; } }
+
+    .theme-toggle .icon { color: var(--text); transition: var(--quick) var(--ease); transition-property: opacity, rotate, scale; }
+    .icon-sun  { opacity: calc(1 - var(--dark, 0)); rotate: calc(var(--dark, 0) * 90deg); scale: calc(1 - var(--dark, 0) * 0.5); }
+    .icon-moon { opacity: var(--dark, 0); rotate: calc(var(--dark, 0) * 90deg - 90deg); scale: calc(0.5 + var(--dark, 0) * 0.5); }
+  }
+
+  /* The menu opens from under the header and its links rise; it shuts fast. */
+  @media (max-width: 33.75rem) {
+    .site-nav { clip-path: inset(0 0 100%); transition: var(--quick) var(--ease); transition-property: clip-path, visibility; }
+    .site-nav.is-open { clip-path: inset(0); transition-duration: var(--enter); }
+    .is-open > .nav-link { animation: rise var(--enter) var(--ease) calc(var(--i, 0) * var(--step)) backwards; }
+  }
+
+  /* On this page: one marker slides to the current section (the script sets
+     --y and --h), in place of a border on each link. */
+  .toc ul { position: relative; }
+  .toc ul::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 4px;
+    height: 1px;
+    background: var(--red);
+    transform-origin: 0 0;
+    transform: translateY(calc(var(--y, 0) * 1px)) scaleY(var(--h, 0));
+    transition: transform var(--quick) var(--ease);
+  }
+  .toc a[aria-current] { border-color: transparent; }
 
   /* The web on a project card tightens toward its anchor. */
   .pull { transition: transform var(--quick) var(--ease); }
@@ -1145,9 +1287,26 @@ section > .row:last-child { border-bottom: 1px solid var(--text-muted); }
     .achievements::before { animation-name: draw; animation-timeline: --strand; }
     .achievements::after { animation-name: fill; animation-timeline: --strand; animation-range: cover -2rem cover 0%; }
     .achievements li::before { animation-name: fill; animation-timeline: view(block 70% 30%); animation-range: cover 0% cover 1.5rem; transform-origin: 0 50%; }
+
+    /* Webs answer the scroll, by their field's passage through the window. A
+       panel's web turns as it goes by. The hero's swells as the hero leaves, and
+       the copy leaves a little behind the page. */
+    .field { view-timeline: --field block; }
+
+    .suit > .web { animation: var(--sway), turn linear both; animation-timeline: auto, --field; }
+    .hero > .web { animation: var(--sway), swell linear both; animation-timeline: auto, --field; animation-range: normal, exit; }
+    .hero > .field-copy { animation: drift linear both; animation-timeline: --field; animation-range: exit; }
+
+    /* The quote is read along with the scroll: each word takes its ink in turn,
+       and all have it before the band is halfway up the window. */
+    .quote span { animation: ink linear both; animation-timeline: --field; animation-range: cover calc(10% + var(--i) * 2.5%) cover calc(15% + var(--i) * 2.5%); }
   }
   @keyframes draw { from { transform: scaleY(0); } }
   @keyframes fill { from { transform: scale(0); } }
+  @keyframes turn { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  @keyframes swell { to { transform: scale(1.08); } }
+  @keyframes drift { to { transform: translateY(var(--foot)); } }
+  @keyframes ink { from { opacity: 0.3; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

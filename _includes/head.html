@@ -68,8 +68,10 @@
 
       // Page transitions: a header that is scrolled out of view takes no part.
       ['pageswap', 'pagereveal'].forEach(function (type) {
-        addEventListener(type, function () {
+        addEventListener(type, function (e) {
           document.documentElement.classList.toggle('is-below', scrollY > 400);
+          // Arriving by a transition, the title waits for the suit to spread.
+          if (e.viewTransition) document.documentElement.classList.add('is-arriving');
         });
       });
     })();

@@ -150,33 +150,72 @@
         });
       }
 
-      // Rules shoot out once, as they come into view (.is-off in main.css).
+      // A margin figure counts up to its number, keeping what is around it ("~90%").
+      // It starts from the same count of digits, so its width holds still; a
+      // single digit ("1M+") has nowhere to count from and stays as it is.
+      var count = function (el) {
+        var m = /^(\D*)(\d{2,})(.*)$/.exec(el.getAttribute('data-figure'));
+        if (!m) return;
+        var from = Math.pow(10, m[2].length - 1), start;
+        el.classList.add('is-counting');
+        var tick = function (now) {
+          start = start || now;
+          var p = Math.min(1, (now - start) / 800);
+          el.setAttribute('data-figure', m[1] + Math.round(from + (m[2] - from) * (1 - Math.pow(1 - p, 3))) + m[3]);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.classList.remove('is-counting');
+        };
+        requestAnimationFrame(tick);
+      };
+
+      // Blocks come in once, as they scroll into view: the rule shoots out, then
+      // what is under it rises in turn (.is-off and .rises in main.css). Sticky
+      // parts and lists rise by their children, so that nothing sticky is moved.
       if (window.IntersectionObserver && !calm.matches) {
+        var solo = '.project-card, .list-heading';
+        var inner = '.job > .entry-header, .achievements, .skills, .site-footer .split';
+        var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+        var turn = 5; // the first lot waits for the page's title
         var seen = new IntersectionObserver(function (entries) {
+          if (root.classList.contains('is-below')) turn = 0; // no title in sight (head.html)
           entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.remove('is-off');
-            seen.unobserve(entry.target);
+            var el = entry.target;
+            // Below the window: wait. Above it: it was passed by, so show it.
+            if (!entry.isIntersecting && entry.boundingClientRect.bottom >= 0) return;
+            seen.unobserve(el);
+            if (el.matches('.figure')) return count(el);
+            el.style.setProperty('--i', turn);
+            each(el.querySelectorAll('.rises'), function (leaf, n) {
+              if (leaf !== el) leaf.style.setProperty('--i', turn + Math.min(n + 1, 4));
+            });
+            el.classList.remove('is-off');
+            turn++;
           });
+          turn = 0;
         }, { rootMargin: '0px 0px -8% 0px' });
-        document.querySelectorAll('.ruled').forEach(function (el) {
-          el.classList.add('is-off');
+        each(document.querySelectorAll('.ruled:not(.project-header), .intro, .site-footer .container, .figure, ' + solo), function (el) {
           seen.observe(el);
+          if (el.matches('.figure')) return;
+          each(el.matches(solo) ? [el] : el.children, function (kid) {
+            each(kid.matches(inner) ? kid.children : [kid], function (leaf) { leaf.classList.add('rises'); });
+          });
+          el.classList.add('is-off');
         });
       }
 
-      // The lens glances at the pointer: --lx / --ly run from -1 to 1 across the hero.
+      // The lens glances at the pointer and the web leans away from it: --lx / --ly
+      // run from -1 to 1 across the hero.
       var hero = document.querySelector('.hero');
       var lens = hero && hero.querySelector('.lens');
       if (lens && !calm.matches && window.matchMedia('(pointer: fine)').matches) {
         hero.addEventListener('pointermove', function (e) {
           var box = hero.getBoundingClientRect();
-          lens.style.setProperty('--lx', ((e.clientX - box.left) / box.width * 2 - 1).toFixed(2));
-          lens.style.setProperty('--ly', ((e.clientY - box.top) / box.height * 2 - 1).toFixed(2));
+          hero.style.setProperty('--lx', ((e.clientX - box.left) / box.width * 2 - 1).toFixed(2));
+          hero.style.setProperty('--ly', ((e.clientY - box.top) / box.height * 2 - 1).toFixed(2));
         });
         hero.addEventListener('pointerleave', function () {
-          lens.style.removeProperty('--lx');
-          lens.style.removeProperty('--ly');
+          hero.style.removeProperty('--lx');
+          hero.style.removeProperty('--ly');
         });
       }
 
@@ -318,6 +357,11 @@
             if (i === now) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
           });
+          // The marker slides to the current link (.toc ul::before in main.css).
+          if (toc) {
+            toc.style.setProperty('--y', now < 0 ? 0 : links[now].offsetTop);
+            toc.style.setProperty('--h', now < 0 ? 0 : links[now].offsetHeight);
+          }
         };
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);

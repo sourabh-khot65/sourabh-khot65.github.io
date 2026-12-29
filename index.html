@@ -9,7 +9,7 @@ ink: red
     <svg class="lens" viewBox="0 0 2000 2000" aria-hidden="true" focusable="false"><g><path class="lens-rim" d="M1062 1040C1130 890 1330 730 1640 640C1700 800 1660 1010 1560 1110C1420 1230 1200 1190 1062 1040z"/><path class="f-white" d="M1112 1036C1180 920 1350 790 1604 700C1640 830 1610 980 1530 1064C1420 1160 1240 1140 1112 1036z"/></g></svg>
     <div class="container field-copy">
         <!-- One h1 per page: the second line is a span, not a second heading. -->
-        <h1>I'm Sourabh,
+        <h1>{% include rise.html text="I'm Sourabh," %}
             <span class="hero-line-2">a Software Engineer who designs, ships and runs production systems.</span></h1>
         <a href="{{ '/work/' | relative_url }}" class="cta-button">Check out my work! <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -33,7 +33,7 @@ ink: red
 <div class="field band ink-blue">
     <div class="suit" aria-hidden="true"><div class="web"></div></div>
     <blockquote class="container quote">
-        <p><a href="https://www.goodreads.com/quotes/857947-truth-can-only-be-found-in-one-place-the-code" target="_blank" rel="noopener noreferrer">"Truth can only be found in one place: the code."</a></p>
+        <p><a href="https://www.goodreads.com/quotes/857947-truth-can-only-be-found-in-one-place-the-code" target="_blank" rel="noopener noreferrer">{% assign words = '"Truth can only be found in one place: the code."' | split: ' ' %}{% for word in words %}<span style="--i:{{ forloop.index0 }}">{{ word }}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}{% endfor %}</a></p>
         <cite>Robert C. Martin</cite>
     </blockquote>
 </div>
@@ -50,7 +50,7 @@ ink: red
         </div>
     </article>
     {% endfor %}
-    <p class="list-end ruled"><a href="{{ '/work/' | relative_url }}">Check out my work! →</a></p>
+    <p class="list-end ruled"><a href="{{ '/work/' | relative_url }}">Check out my work! <span class="arrow">→</span></a></p>
 </section>
 
 <section class="entry split ruled">
@@ -65,6 +65,6 @@ ink: red
 <section>
     <h2 class="list-heading">Recent writing</h2>
     {% for post in site.posts limit:4 %}{% include post-row.html post=post year=true %}{% endfor %}
-    <p class="list-end ruled"><a href="{{ '/writing/' | relative_url }}">View all posts →</a></p>
+    <p class="list-end ruled"><a href="{{ '/writing/' | relative_url }}">View all posts <span class="arrow">→</span></a></p>
 </section>
 </div>
